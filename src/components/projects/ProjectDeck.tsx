@@ -48,10 +48,12 @@ const DECK_PROJECTS: DeckProject[] = [
     projectDataId: 'pcalley',
     title: 'Pcalley – Retail POS & Analytics',
     badge: '#1 Prescriptive Analytics POS',
-    tags: ['Laravel', 'React'],
+    tags: ['Next.js', 'Node.js'],
     icon: '/projects/pcalley-logo.jpg',
     description:
       'Multi-branch computer hardware POS, inventory control, financial telemetry, and prescriptive business analytics in one integrated system.',
+    liveUrl: 'https://pcalley.shop/',
+    githubUrl: 'https://github.com/Jm-bautista-dev/Pc-Alley-Management-System',
   },
 ]
 
