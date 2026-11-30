@@ -130,6 +130,8 @@ export function ImageLightboxModal({ lightbox, onClose }: ImageLightboxModalProp
       {lightbox && (
         <motion.div
           key="image-lightbox-overlay"
+          data-nested-modal="true"
+          data-lightbox-modal="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

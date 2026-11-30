@@ -26,6 +26,7 @@ import { soundManager } from '../../lib/sounds'
 
 interface TechnicalStackShowcaseProps {
   categories: SkillCategory[]
+  hideHeader?: boolean
 }
 
 function getCategoryIcon(iconName?: string) {
@@ -76,7 +77,7 @@ function getProgrammingLanguageBadge(skill: string): string | null {
   }
 }
 
-export function TechnicalStackShowcase({ categories }: TechnicalStackShowcaseProps) {
+export function TechnicalStackShowcase({ categories, hideHeader = false }: TechnicalStackShowcaseProps) {
   const [activeCategoryId, setActiveCategoryId] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
 
@@ -109,23 +110,25 @@ export function TechnicalStackShowcase({ categories }: TechnicalStackShowcasePro
   }, [categories, activeCategoryId, searchQuery])
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       {/* Section Header */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-pixel text-xl tracking-tight text-black dark:text-white sm:text-2xl">
-            Technical Stack
-          </h2>
-          <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
-            {categories.length} categories · {totalSkillsCount} capabilities
-          </span>
-        </div>
+      {!hideHeader && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-pixel text-xl tracking-tight text-black dark:text-white sm:text-2xl">
+              Technical Stack
+            </h2>
+            <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+              {categories.length} categories · {totalSkillsCount} capabilities
+            </span>
+          </div>
 
-        <p className="text-[14px] leading-relaxed text-gray-600 dark:text-gray-400">
-          The technologies, tools, and technical disciplines I use to build applications, solve
-          problems, and develop practical digital solutions.
-        </p>
-      </div>
+          <p className="text-[14px] leading-relaxed text-gray-600 dark:text-gray-400">
+            The technologies, tools, and technical disciplines I use to build applications, solve
+            problems, and develop practical digital solutions.
+          </p>
+        </div>
+      )}
 
       {/* Interactive Search & Category Filter Bar */}
       <div className="space-y-3 rounded-2xl border border-gray-200 bg-gray-50/70 p-3.5 dark:border-white/10 dark:bg-[#141418]">

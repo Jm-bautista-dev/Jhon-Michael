@@ -17,6 +17,7 @@ import { CertificationModal } from './CertificationModal'
 
 interface CertificationsGalleryProps {
   certifications: Certification[]
+  hideHeader?: boolean
 }
 
 function IssuerLogoBadge({ badge }: { badge?: Certification['issuerBadge'] }) {
@@ -140,7 +141,7 @@ function getShortCategoryLabel(category: string): string {
   }
 }
 
-export function CertificationsGallery({ certifications }: CertificationsGalleryProps) {
+export function CertificationsGallery({ certifications, hideHeader = false }: CertificationsGalleryProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
   const [activeCertification, setActiveCertification] = useState<Certification | null>(null)
 
@@ -177,23 +178,25 @@ export function CertificationsGallery({ certifications }: CertificationsGalleryP
 
   return (
     <>
-      <div className="space-y-7">
+      <div className="space-y-6">
         {/* Section Header */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-pixel text-xl tracking-tight text-black dark:text-white sm:text-2xl">
-              Certifications
-            </h2>
-            <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
-              {certifications.length} verified credentials
-            </span>
-          </div>
+        {!hideHeader && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-pixel text-xl tracking-tight text-black dark:text-white sm:text-2xl">
+                Certifications
+              </h2>
+              <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+                {certifications.length} verified credentials
+              </span>
+            </div>
 
-          <p className="text-[14px] leading-relaxed text-gray-600 dark:text-gray-400">
-            Professional learning, industry-recognized credentials, and continuous development across
-            technology, analytics, and business.
-          </p>
-        </div>
+            <p className="text-[14px] leading-relaxed text-gray-600 dark:text-gray-400">
+              Professional learning, industry-recognized credentials, and continuous development across
+              technology, analytics, and business.
+            </p>
+          </div>
+        )}
 
         {/* Category Filter Pills */}
         <div

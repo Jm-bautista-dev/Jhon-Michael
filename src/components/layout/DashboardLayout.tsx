@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   profile,
   experience,
@@ -17,6 +17,7 @@ import { ProjectDeck } from '../projects/ProjectDeck'
 import { ProjectsGallery } from '../projects/ProjectsGallery'
 import { TechnicalStackShowcase } from '../profile/TechnicalStackShowcase'
 import { CertificationsGallery } from '../certifications/CertificationsGallery'
+import { ContentDialogModal } from '../ui/ContentDialogModal'
 import { EmailModal } from '../modals/EmailModal'
 import { CommunityModal } from '../modals/CommunityModal'
 import { HackathonsModal } from '../modals/HackathonsModal'
@@ -45,40 +46,32 @@ export function DashboardLayout() {
   const [isResourcesOpen, setIsResourcesOpen] = useState(false)
   const [guidePos, setGuidePos] = useState<{ x: number; y: number } | null>(null)
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
-  const galleryRef = useRef<HTMLDivElement>(null)
-  const stackRef = useRef<HTMLDivElement>(null)
-  const certificatesRef = useRef<HTMLDivElement>(null)
+  const [activeContentModal, setActiveContentModal] = useState<
+    'projects' | 'stack' | 'certificates' | null
+  >(null)
 
-  const navigateToProjectsSection = useCallback((target: 'section' | 'gallery' = 'gallery') => {
-    soundManager.play('click')
-    if (window.location.hash !== '#projects') {
-      window.history.pushState(null, '', '#projects')
-    }
-    const el = target === 'gallery' && galleryRef.current
-      ? galleryRef.current
-      : document.getElementById('projects')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+  const openProjectsModal = useCallback(() => {
+    soundManager.play('pop')
+    setActiveContentModal('projects')
   }, [])
 
-  const navigateToStackSection = useCallback(() => {
-    soundManager.play('click')
-    if (window.location.hash !== '#stack') {
-      window.history.pushState(null, '', '#stack')
-    }
-    const el = stackRef.current || document.getElementById('stack')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+  const openStackModal = useCallback(() => {
+    soundManager.play('pop')
+    setActiveContentModal('stack')
   }, [])
 
-  const navigateToCertificatesSection = useCallback(() => {
+  const openCertificatesModal = useCallback(() => {
+    soundManager.play('pop')
+    setActiveContentModal('certificates')
+  }, [])
+
+  const closeContentModal = useCallback(() => {
+    setActiveContentModal(null)
+  }, [])
+
+  const navigateToProjectsSection = useCallback(() => {
     soundManager.play('click')
-    if (window.location.hash !== '#certificates') {
-      window.history.pushState(null, '', '#certificates')
-    }
-    const el = certificatesRef.current || document.getElementById('certificates')
+    const el = document.getElementById('projects')
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -293,7 +286,7 @@ export function DashboardLayout() {
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault()
-                  navigateToProjectsSection('section')
+                  navigateToProjectsSection()
                 }}
                 className="group block"
               >
@@ -370,17 +363,14 @@ export function DashboardLayout() {
             </div>
           </section>
 
-          {/* ── 02 — Projects (Spotlight Card Deck & Complete Showcase) ── */}
+          {/* ── 02 — Projects (Spotlight Card Deck) ── */}
           <section id="projects" className="scroll-mt-16 py-14">
             <div className="mb-8 flex items-baseline justify-between gap-4">
               <h2 className="font-pixel text-sm text-gray-400">02 — projects</h2>
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navigateToProjectsSection('gallery')
-                }}
-                aria-label="Navigate to complete projects showcase"
+              <button
+                type="button"
+                onClick={openProjectsModal}
+                aria-label="Open complete projects showcase modal"
                 className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
               >
                 <span>featured deck</span>
@@ -390,36 +380,13 @@ export function DashboardLayout() {
                 >
                   →
                 </span>
-              </a>
+              </button>
             </div>
 
-            <ProjectDeck onNavigateToProjects={() => navigateToProjectsSection('gallery')} />
-
-            {/* Complete Projects Gallery Showcase */}
-            <div
-              ref={galleryRef}
-              id="projects-showcase"
-              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
-            >
-              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="font-pixel text-base text-black dark:text-white">
-                    All Projects Showcase
-                  </h3>
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    Click any project screenshot to inspect in full resolution, or view full project details.
-                  </p>
-                </div>
-                <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
-                  {allProjects.length} projects
-                </span>
-              </div>
-
-              <ProjectsGallery projects={allProjects} columns={2} />
-            </div>
+            <ProjectDeck onNavigateToProjects={openProjectsModal} />
           </section>
 
-          {/* ── 03 — Experience ── */}
+          {/* ── 03 — Experience & Stack Preview ── */}
           <section id="experience" className="py-14">
             <div className="mb-6 flex items-baseline justify-between">
               <h2 className="font-pixel text-sm text-gray-400">03 — experience</h2>
@@ -448,16 +415,13 @@ export function DashboardLayout() {
             </div>
 
             {/* Homepage Stack Preview */}
-            <div className="mt-7">
+            <div id="stack" className="mt-7 scroll-mt-20">
               <div className="mb-4 flex items-baseline justify-between gap-4">
                 <h3 className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Stack</h3>
-                <a
-                  href="#stack"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    navigateToStackSection()
-                  }}
-                  aria-label="Navigate to complete technical stack"
+                <button
+                  type="button"
+                  onClick={openStackModal}
+                  aria-label="Open complete technical stack modal"
                   className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer"
                 >
                   <span>core tools</span>
@@ -467,7 +431,7 @@ export function DashboardLayout() {
                   >
                     →
                   </span>
-                </a>
+                </button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {corePreviewSkills.map((skill) => (
@@ -478,13 +442,10 @@ export function DashboardLayout() {
                     {skill}
                   </span>
                 ))}
-                <a
-                  href="#stack"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    navigateToStackSection()
-                  }}
-                  aria-label="View complete technical stack categories"
+                <button
+                  type="button"
+                  onClick={openStackModal}
+                  aria-label="Open complete technical stack categories modal"
                   className="group inline-flex items-center gap-1 rounded-md border border-dashed border-gray-300 px-2.5 py-1 font-mono text-[12px] text-gray-500 transition-all hover:border-black hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:border-white/20 dark:hover:border-white dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
                 >
                   <span>+ more</span>
@@ -494,31 +455,19 @@ export function DashboardLayout() {
                   >
                     →
                   </span>
-                </a>
+                </button>
               </div>
-            </div>
-
-            {/* Dedicated Technical Stack Section (#stack) */}
-            <div
-              ref={stackRef}
-              id="stack"
-              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
-            >
-              <TechnicalStackShowcase categories={allSkillCategories} />
             </div>
           </section>
 
           {/* ── 04 — Certifications ── */}
           <section id="certifications" className="scroll-mt-16 py-14">
-            <div className="mb-8 flex items-baseline justify-between gap-4">
+            <div id="certificates" className="mb-8 flex items-baseline justify-between gap-4 scroll-mt-20">
               <h2 className="font-pixel text-sm text-gray-400">04 — certifications</h2>
-              <a
-                href="#certificates"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navigateToCertificatesSection()
-                }}
-                aria-label="Navigate to complete certifications gallery"
+              <button
+                type="button"
+                onClick={openCertificatesModal}
+                aria-label="Open complete certifications modal"
                 className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
               >
                 <span>all certifications</span>
@@ -528,7 +477,7 @@ export function DashboardLayout() {
                 >
                   →
                 </span>
-              </a>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -573,15 +522,6 @@ export function DashboardLayout() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Complete Certifications Section (#certificates) */}
-            <div
-              ref={certificatesRef}
-              id="certificates"
-              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
-            >
-              <CertificationsGallery certifications={certifications} />
             </div>
           </section>
 
@@ -781,6 +721,39 @@ export function DashboardLayout() {
         certification={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
+
+      {/* 1. Complete Projects Modal */}
+      <ContentDialogModal
+        isOpen={activeContentModal === 'projects'}
+        onClose={closeContentModal}
+        title="Projects"
+        subtitle="Explore my development work and selected applications."
+        badgeCount={`${allProjects.length} projects`}
+      >
+        <ProjectsGallery projects={allProjects} columns={2} />
+      </ContentDialogModal>
+
+      {/* 2. Complete Technical Stack Modal */}
+      <ContentDialogModal
+        isOpen={activeContentModal === 'stack'}
+        onClose={closeContentModal}
+        title="Technical Stack"
+        subtitle="Technologies, tools, and technical disciplines I use."
+        badgeCount={`${allSkillCategories.length} categories`}
+      >
+        <TechnicalStackShowcase categories={allSkillCategories} hideHeader />
+      </ContentDialogModal>
+
+      {/* 3. Complete Certifications Modal */}
+      <ContentDialogModal
+        isOpen={activeContentModal === 'certificates'}
+        onClose={closeContentModal}
+        title="Certifications"
+        subtitle="Professional learning and verified credentials."
+        badgeCount={`${certifications.length} credentials`}
+      >
+        <CertificationsGallery certifications={certifications} hideHeader />
+      </ContentDialogModal>
     </div>
   )
 }

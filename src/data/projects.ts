@@ -5,30 +5,41 @@ const rawProjects: Project[] = [
   {
     id: '5',
     name: 'Maki Desu – POS & Inventory Management System',
-    description: 'A point-of-sale and inventory management system designed for small retail businesses with built-in sales tracking and analytics dashboard.',
+    description:
+      'A point-of-sale and inventory management system designed for small retail businesses with built-in sales tracking and analytics dashboard.',
     longDescription:
       'Maki Desu is a full-stack point-of-sale and inventory management system developed as a capstone and portfolio project. It is designed to simulate real-world retail operations by handling product inventory, processing sales transactions, and generating basic business insights through a built-in analytics dashboard. The system supports real-time stock updates after each transaction, helping prevent overselling and improving inventory accuracy. It also includes sales reporting features that allow users to view daily and monthly performance summaries. This project demonstrates practical application of CRUD operations, database management, and dashboard visualization in a real business workflow.',
     displayUrl: 'https://makidesuoperation.site/',
+    url: 'https://makidesuoperation.site/',
     github: 'https://github.com/Jm-bautista-dev/Updated-Capstone-Project',
     videoUrl: 'https://makidesuoperation.site/',
-    tags: ['React', 'Typescript', 'TailwindCSS', 'MySQL', 'PHP', 'Laravel', 'Inertia.js', 'Framer Motion'],
+    tags: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'MySQL',
+      'PHP',
+      'Laravel',
+      'Inertia.js',
+      'Framer Motion',
+    ],
     status: 'completed',
-    category: 'Business Management System With Analytics',
+    category: 'Restaurant Operations & Business Analytics System',
     typeLabel: 'Capstone Project',
     year: '2026',
     tagline: 'Streamlining sales, inventory tracking, and business insights in one system',
     images: [
-      '/projects/landingpage.jpg', // Landing Page
-      '/projects/login.jpg', // Dashboard
-      '/projects/dashboard1.jpg', // Main Features
-      '/projects/products.jpg', // Products
-      '/projects/pos.jpg', // Settings
-      '/projects/reports.jpg', // Database Records
-      '/projects/Inventory.jpg', // Database Records
-      '/projects/forecast.jpg', // Database Records
-      '/projects/sales.jpg', // Database Records
-      '/projects/riders.jpg', // Database Records
-      '/projects/delivery.jpg', // Database Records
+      '/projects/landingpage.jpg',
+      '/projects/login.jpg',
+      '/projects/dashboard1.jpg',
+      '/projects/products.jpg',
+      '/projects/pos.jpg',
+      '/projects/reports.jpg',
+      '/projects/Inventory.jpg',
+      '/projects/forecast.jpg',
+      '/projects/sales.jpg',
+      '/projects/riders.jpg',
+      '/projects/delivery.jpg',
     ],
     features: [
       'Point-of-sale system with product selection and checkout processing',
@@ -39,25 +50,113 @@ const rawProjects: Project[] = [
     ],
   },
   {
+    id: 'lambac-coffee',
+    name: 'Lambac Coffee Roastery – Mobile Ordering & Customer Communication System',
+    description:
+      'A cross-platform mobile ordering, counter pickup, and customer communication system built for specialty coffee roastery operations with PayMongo GCash integration and business analytics.',
+    longDescription:
+      'Lambac Coffee Roastery is a full-stack cross-platform mobile and web application built with Flutter, Dart, Firebase, and a Node.js + Express.js backend deployed on Render. It streamlines specialty coffee roastery operations by enabling customers to browse micro-lot coffee catalogs, customize quantities in a real-time shopping cart, schedule counter pickup times, and pay via PayMongo GCash or counter checkout. The platform also includes real-time order status tracking, barista concierge communication, administrative order and inventory operations, and business analytics with descriptive, predictive, and prescriptive insights.',
+    displayUrl: 'lambac-coffee-roastery.web.app',
+    url: 'https://lambac-coffee-roastery.web.app',
+    github: 'https://github.com/Jm-bautista-dev/LambacApp',
+    tags: [
+      'Flutter',
+      'Dart',
+      'Firebase',
+      'Firebase Firestore',
+      'Firebase Auth',
+      'Node.js',
+      'Express.js',
+      'PayMongo',
+      'Riverpod',
+      'Render',
+    ],
+    status: 'completed',
+    category: 'Mobile Ordering & Customer Communication System',
+    typeLabel: 'Cross-Platform Mobile & Web App',
+    year: '2026',
+    tagline: 'Specialty coffee roastery mobile ordering, pickup scheduling, PayMongo payments, and business analytics',
+    images: [
+      '/projects/lambac1.jpg',
+      '/projects/lambac9.jpg',
+      '/projects/lambac2.jpg',
+      '/projects/lambac6.jpg',
+      '/projects/lambac4.jpg',
+      '/projects/lambac3.jpg',
+      '/projects/lambac5.jpg',
+      '/projects/lambac8.jpg',
+      '/projects/lambac-feature.jpg',
+    ],
+    features: [
+      'Customer registration, authentication, and terms & conditions verification',
+      'Specialty micro-lot coffee catalog browsing with sensory tasting notes',
+      'Shopping cart and real-time quantity management',
+      'Checkout, order processing, and custom pickup time slot scheduling',
+      'PayMongo API and webhook integration with GCash payment support',
+      'Real-time pickup order tracking and customer-to-barista communication',
+      'Administrative roastery operations and business analytics dashboard',
+    ],
+  },
+  {
+    id: '2',
+    name: 'ResumeAI – Smart Resume Builder Web App',
+    description:
+      'An AI-assisted resume builder that helps users generate structured, professional resumes through guided input forms and real-time preview.',
+    longDescription:
+      'ResumeAI is a web-based resume builder designed to simplify the process of creating professional resumes. The system guides users through structured input forms such as personal information, education, work experience, and skills. It then generates a clean, formatted resume layout with a real-time preview. The application focuses on usability and speed, allowing users to quickly build and edit resumes without needing design skills. This project demonstrates practical implementation of form handling, dynamic rendering, and template-based document generation in a modern web application. The system may also include AI-assisted text suggestions to help improve job descriptions and summaries.',
+    displayUrl: 'localhost:3000',
+    github: 'https://github.com/Jm-bautista-dev/ResumeAi',
+    tags: [
+      'Laravel',
+      'Vite',
+      'PHP',
+      'Tailwind CSS',
+      'Alpine.js',
+      'Node.js',
+      'MySQL',
+      'Framer Motion',
+    ],
+    status: 'completed',
+    category: 'AI Productivity Tool',
+    typeLabel: 'Local Web Application',
+    year: '2024',
+    tagline: 'Build professional resumes instantly with structured input and smart suggestions',
+    images: [
+      '/projects/resumeai.jpg',
+      '/projects/resumeailogin.jpg',
+      '/projects/resumeconsole.jpg',
+      '/projects/resumetemplates.jpg',
+      '/projects/resumeedit.jpg',
+      '/projects/resumeimport.jpg',
+      '/projects/resumepreview.jpg',
+    ],
+    features: [
+      'Guided multi-step forms for personal profile, education, experience, and skills',
+      'Real-time formatted resume preview and customizable templates',
+      'Resume import, editing console, and ATS-friendly layout structuring',
+    ],
+  },
+  {
     id: '1',
     name: 'DANCRISM&S',
-    description: 'A single-page promotional website showcasing a rock and mineral business with product listings and visual catalog layout.',
+    description:
+      'A single-page promotional website showcasing a rock and mineral business with product listings and visual catalog layout.',
     longDescription:
       'DANCRISM&S is a single-page promotional website designed for a small rock and mineral business. The goal of the project was to present their available products in a clean, visually appealing, and easy-to-browse format for potential customers. The website functions as a digital catalog, allowing users to explore different types of rocks and stones with accompanying images and descriptions. It focuses on simplicity, accessibility, and product visibility, making it easier for customers to understand what the business offers without needing a complex e-commerce system. This project demonstrates skills in UI layout design, product presentation, and client-based website development using a no-code platform.',
     displayUrl: 'Wix',
     url: 'https://jmbautistaa0428.wixsite.com/mysite',
     tags: ['Wix'],
     status: 'completed',
-    category: 'rocks and minerals',
+    category: 'Rocks and Minerals Digital Catalog',
     typeLabel: 'Client Website / Single Page Portfolio',
     year: '2024',
     tagline: 'A clean digital catalog for showcasing rocks and mineral products',
     images: [
-      '/projects/wixhero.jpg', // Landing Page
-      '/projects/wixabout.jpg', // Dashboard
-      '/projects/wixmostpopular.jpg', // Main Features
-      '/projects/wixdesc.jpg', // Products
-      '/projects/wixfooter.jpg', // Settings
+      '/projects/wixhero.jpg',
+      '/projects/wixabout.jpg',
+      '/projects/wixmostpopular.jpg',
+      '/projects/wixdesc.jpg',
+      '/projects/wixfooter.jpg',
     ],
     features: [
       'Single-page responsive layout for easy browsing of rock products',
@@ -70,26 +169,27 @@ const rawProjects: Project[] = [
   {
     id: '6',
     name: 'Big Boss Boodlefight – Promotional Website',
-    description: 'A promotional one-page website designed to showcase a boodlefight food business, including menu display, location, and visual branding.',
+    description:
+      'A promotional one-page website designed to showcase a boodlefight food business, including menu display, location, and visual branding.',
     longDescription:
       'Big Boss Boodlefight is a single-page promotional website created for a local food business specializing in boodlefight-style group meals. The website was designed to attract customers by visually presenting the business offerings, including their menu, food sets, and pricing highlights. It also serves as a digital presence for the business, helping customers quickly understand what is offered and where to find them. The project focuses on clean visual presentation, mobile responsiveness, and simple navigation to enhance customer engagement. This website demonstrates practical skills in landing page design, UI structuring, and client-based web development for small businesses.',
     displayUrl: 'localhost:8080',
     github: 'https://github.com/Jm-bautista-dev/BigbossPromotionalWebsite',
-    tags: ['Next.js', 'React', 'TypeScript', 'Framer Motion', 'Tailwind CSS',],
+    tags: ['Next.js', 'React', 'TypeScript', 'Framer Motion', 'Tailwind CSS'],
     status: 'completed',
     category: 'Food Business Landing Page',
     typeLabel: 'Client Promotional Website',
     year: '2026',
     tagline: 'A clean promotional site showcasing boodlefight meals and business details',
     images: [
-      '/projects/bigbosshero.jpg', // Landing Page
-      '/projects/bigbossabout.jpg', // Dashboard
-      '/projects/bigbossbestselling.jpg', // Main Features
-      '/projects/bigbossbooking.jpg', // Products
-      '/projects/bigbossmenu.jpg', // Settings
-      '/projects/bigbosstable.jpg', // Database Records
-      '/projects/bigbosslocation.jpg', // Database Records
-      '/projects/bigbossfooter.jpg', // Database Records
+      '/projects/bigbosshero.jpg',
+      '/projects/bigbossabout.jpg',
+      '/projects/bigbossbestselling.jpg',
+      '/projects/bigbossbooking.jpg',
+      '/projects/bigbossmenu.jpg',
+      '/projects/bigbosstable.jpg',
+      '/projects/bigbosslocation.jpg',
+      '/projects/bigbossfooter.jpg',
     ],
     features: [
       'One-page responsive layout for quick business presentation',
@@ -100,43 +200,15 @@ const rawProjects: Project[] = [
     ],
   },
   {
-    id: '2',
-    name: 'ResumeAI – Smart Resume Builder Web App',
-    description: 'An AI-assisted resume builder that helps users generate structured, professional resumes through guided input forms and real-time preview.',
-    longDescription:
-      'ResumeAI is a web-based resume builder designed to simplify the process of creating professional resumes. The system guides users through structured input forms such as personal information, education, work experience, and skills. It then generates a clean, formatted resume layout with a real-time preview. The application focuses on usability and speed, allowing users to quickly build and edit resumes without needing design skills. This project demonstrates practical implementation of form handling, dynamic rendering, and template-based document generation in a modern web application. The system may also include AI-assisted text suggestions to help improve job descriptions and summaries.',
-    displayUrl: 'localhost:3000',
-    github: 'https://github.com/Jm-bautista-dev/ResumeAi',
-    tags: ['Laravel', 'Vite', 'PHP', 'Tailwind CSS', 'Alpine.js', 'Node.js', 'MySQL', 'Framer Motion'],
-    status: 'completed',
-    category: 'AI Productivity Tool',
-    typeLabel: 'Local Web Application',
-    year: '2024',
-    tagline: 'Build professional resumes instantly with structured input and smart suggestions',
-    images: [
-      '/projects/resumeai.jpg', // Landing Page
-      '/projects/resumeailogin.jpg', // Dashboard
-      '/projects/resumeconsole.jpg', // Main Features
-      '/projects/resumetemplates.jpg', // Products
-      '/projects/resumeedit.jpg', // Settings
-      '/projects/resumeimport.jpg', // Database Records
-      '/projects/resumepreview.jpg', // Database Records
-    ],
-    features: [
-      'Threaded group discussions with full markdown support',
-      'Interactive cohort lesson planning and video delivery',
-      'Reputation scoring and moderation dashboard tools',
-    ],
-  },
-  {
     id: '3',
     name: 'Jhon Michael Bautista - Virtual Assistant Portfolio Website',
-    description: 'A personal portfolio website originally built for virtual assistant services, now adapted as an IT-focused professional profile showcasing skills, services, and project capability.',
+    description:
+      'A personal portfolio website originally built for virtual assistant services, now adapted as an IT-focused professional profile showcasing skills, services, and project capability.',
     longDescription:
       'This portfolio website was originally designed as a Virtual Assistant professional profile but has been structured and adapted to align with Information Technology and web development standards. It serves as a single-page personal branding website that highlights professional background, technical skills, services offered, and project capability. The layout is optimized for clarity, accessibility, and recruiter-friendly presentation. It demonstrates foundational UI/UX design, responsive web structure, and personal branding techniques commonly used in modern developer portfolios. This project reflects both technical understanding and practical application of web design principles for self-promotion in the IT industry.',
     displayUrl: 'Git Pages',
     url: 'https://jm-bautista-dev.github.io/portfoliodomain/',
-    tags: ['Html', 'CSS', 'Javascript', 'Github Pages'],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
     status: 'completed',
     category: 'Personal Portfolio Website',
     typeLabel: 'Virtual Assistant Portfolio / Personal Branding Website',
@@ -162,15 +234,16 @@ const rawProjects: Project[] = [
   {
     id: '4',
     name: 'Jhon Michael Bautista - First Portfolio (v1)',
-    description: 'An early-stage personal portfolio website showcasing basic web development skills and personal introduction as an aspiring IT student.',
+    description:
+      'An early-stage personal portfolio website showcasing basic web development skills and personal introduction as an aspiring IT student.',
     longDescription:
       'This is the first version of my personal portfolio website created during the early stage of my web development journey. It was designed as a simple static website to introduce myself, display basic skills, and present initial project work. The layout focuses on fundamental HTML, CSS, and JavaScript concepts, including section-based structure, simple navigation, and basic responsive design. This project represents my starting point in web development, demonstrating foundational understanding of frontend structure, layout design, and personal branding. It served as a learning milestone before progressing to more advanced portfolio and client-based projects.',
     displayUrl: 'Git Pages',
     url: 'https://jm-bautista-dev.github.io/portfolio.html',
-    tags: ['Html', 'Css', 'Javascript', 'GitHub Pages'],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
     status: 'completed',
     category: 'Personal Developer Portfolio',
-    typeLabel: 'Professional Portfolio Website (V2)',
+    typeLabel: 'Professional Portfolio Website (V1)',
     year: '2026',
     tagline: 'A structured developer portfolio showcasing real projects, client work, and technical growth',
     images: [
@@ -186,22 +259,22 @@ const rawProjects: Project[] = [
       'Clean UI designed for recruiter readability',
       'Mobile-first responsive design',
       'Centralized hub for all development work',
-      'Improved version of initial portfolio'
-    ]
+      'Improved version of initial portfolio',
+    ],
   },
-
   {
     id: '7',
     name: 'Jhon Michael Bautista - Portfolio V2',
-    description: 'A practice portfolio website built to improve frontend development skills using React, TypeScript, Tailwind CSS, and Framer Motion.',
+    description:
+      'A practice portfolio website built to improve frontend development skills using React, TypeScript, Tailwind CSS, and Framer Motion.',
     longDescription:
       'This is the updated version of my personal portfolio website created during the early stage of my web development journey. It was designed as a simple static website to introduce myself, display basic skills, and present initial project work. The layout focuses on fundamental React, TypeScript, Tailwind CSS, and Framer Motion concepts, including section-based structure, simple navigation, and basic responsive design. This project represents my starting point in web development, demonstrating foundational understanding of frontend structure, layout design, and personal branding. It served as a learning milestone before progressing to more advanced portfolio and client-based projects.',
     displayUrl: 'Git Pages',
     url: 'https://jm-bautista-dev.github.io/UpdatedPortfolio/',
-    tags: ['React', 'Tailwind CSS', 'Framer Motion', 'Typescript', 'GitHub Pages'],
+    tags: ['React', 'Tailwind CSS', 'Framer Motion', 'TypeScript', 'GitHub Pages'],
     status: 'completed',
     category: 'Portfolio Website',
-    typeLabel: 'Web Application',
+    typeLabel: 'Web Application (V2)',
     year: '2026',
     tagline: 'Updated Portfolio Website (V2)',
     images: [
@@ -220,7 +293,7 @@ const rawProjects: Project[] = [
       'Simple single-page portfolio layout',
       'Basic navigation between sections',
       'Introduction, skills, and project showcase sections',
-      'Static responsive design using HTML and CSS',
+      'Responsive component design using React and Tailwind CSS',
       'Early practice of personal branding for web development',
     ],
   },

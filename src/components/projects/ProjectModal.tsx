@@ -41,7 +41,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        if (document.querySelector('[data-lightbox-modal="true"]')) return
+        e.preventDefault()
+        e.stopPropagation()
+        onClose()
+      }
     },
     [onClose],
   )
@@ -57,7 +62,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       {project && (
         <motion.div
           key={project.id}
-          className="fixed inset-0 z-100 flex items-center justify-center p-3 sm:p-4 md:p-6"
+          data-nested-modal="true"
+          className="fixed inset-0 z-120 flex items-center justify-center p-3 sm:p-4 md:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"

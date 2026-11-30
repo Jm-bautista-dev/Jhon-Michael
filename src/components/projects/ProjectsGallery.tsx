@@ -147,15 +147,21 @@ export function ProjectsGallery({ projects, columns = 2 }: ProjectsGalleryProps)
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
-                {/* Category */}
+                {/* Category & Featured Badge */}
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                     {project.category}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    {project.status}
-                  </span>
+                  {index < 3 ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-black px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-wider text-white dark:bg-white dark:text-black">
+                      Featured #{index + 1}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      {project.status}
+                    </span>
+                  )}
                 </div>
 
                 {/* Title */}
@@ -246,7 +252,7 @@ export function ProjectsGallery({ projects, columns = 2 }: ProjectsGalleryProps)
                       className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 py-1.5 font-mono text-[11px] text-gray-600 transition-colors hover:border-black hover:text-black dark:border-white/10 dark:text-gray-400 dark:hover:border-white dark:hover:text-white cursor-pointer"
                     >
                       <Layers className="h-3.5 w-3.5" />
-                      <span>Details</span>
+                      <span>View Details</span>
                     </button>
                   </div>
                 </div>
