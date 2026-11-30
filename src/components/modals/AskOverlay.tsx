@@ -40,7 +40,7 @@ export function AskOverlay({ isOpen, onClose }: AskOverlayProps) {
     soundManager.play('click')
 
     if (q.includes('stack') || q.includes('tech') || q.includes('skills')) {
-      setAnswer('JM specializes in TypeScript, React.js, Flutter, Dart, PHP, Laravel, Node.js, Express.js, MySQL, Firebase, Prisma ORM, and Tailwind CSS with a focus on full-stack, mobile, and business analytics architecture.')
+      setAnswer('JM specializes in JavaScript, TypeScript, Next.js, React.js, Flutter, Dart, Node.js, Express.js, PHP, Laravel, MySQL, Sequelize, Firebase, and Tailwind CSS with a focus on full-stack, mobile, and business analytics architecture.')
     } else if (q.includes('project') || q.includes('maki') || q.includes('pcalley') || q.includes('lambac') || q.includes('work')) {
       setAnswer('Featured projects include MAKI DESU (makidesuoperation.site), Lambac Coffee Roastery (lambac-coffee-roastery.web.app), and Pcalley (pcalley.shop), alongside QuizFlow and ResumeAI.')
     } else if (q.includes('contact') || q.includes('email') || q.includes('hire')) {
