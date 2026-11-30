@@ -59,6 +59,7 @@ export function Sidebar({
     if (window.location.hash !== `#${id}`) {
       window.history.pushState(null, '', `#${id}`)
     }
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
     const el = document.getElementById(id)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })

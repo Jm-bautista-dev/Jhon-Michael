@@ -148,10 +148,36 @@ export function DashboardLayout() {
         onOpenResources={() => setIsResourcesOpen(true)}
       />
 
-      {/* Guided Cursor Tour (Desktop) */}
+      {/* Adaptive Context-Aware Cursor & Speech-Bubble Portfolio Guide */}
       <GuidedCursor
         onLook={(x, y) => setGuidePos({ x, y })}
         onReleaseGaze={() => setGuidePos(null)}
+        activeModal={activeContentModal}
+        isOverlayBlocking={
+          isAskOpen ||
+          isEmailOpen ||
+          isTypingOpen ||
+          isChatOpen ||
+          isHackathonsOpen ||
+          isGearOpen ||
+          isCollabsOpen ||
+          isConsultingOpen ||
+          isResourcesOpen ||
+          isCommunityOpen ||
+          Boolean(selectedCert)
+        }
+        onOpenProjectsModal={openProjectsModal}
+        onOpenExperienceModal={openExperienceModal}
+        onOpenStackModal={openStackModal}
+        onOpenCertificatesModal={openCertificatesModal}
+        onOpenAchievementsModal={() => {
+          soundManager.play('pop')
+          setIsHackathonsOpen(true)
+        }}
+        onOpenContactModal={() => {
+          soundManager.play('pop')
+          setIsEmailOpen(true)
+        }}
       />
 
       {/* Main Content Area */}
@@ -159,7 +185,7 @@ export function DashboardLayout() {
         <div className="mx-auto max-w-2xl px-6">
 
           {/* ── Hero Section ── */}
-          <section className="relative pt-20 pb-16 sm:pt-28">
+          <section id="hero" data-tour-section="hero" className="relative pt-20 pb-16 sm:pt-28">
             <div className="grid gap-9 sm:grid-cols-[18rem_1fr] sm:items-start sm:gap-10">
               {/* Photo Column with 3D Gaze */}
               <div className="reveal d1 mx-auto w-full max-w-[18rem] sm:mx-0">
@@ -321,8 +347,9 @@ export function DashboardLayout() {
           {/* Halftone divider */}
           <div aria-hidden="true" className="halftone halftone-wide mask-fade-x my-2 h-6 w-full opacity-[0.18]" />
 
-          {/* ── 01 — Blog ── */}
-          <section id="blog" className="relative py-14">
+          {/* ── 01 — Blog / About ── */}
+          <section id="blog" data-tour-section="about" className="relative py-14">
+            <span id="about" className="sr-only" aria-hidden="true" />
             <div aria-hidden="true" className="halftone mask-circle pointer-events-none absolute -left-10 bottom-6 h-32 w-32 opacity-20" />
 
             <div className="mb-8 flex items-baseline justify-between">
@@ -359,7 +386,7 @@ export function DashboardLayout() {
           </section>
 
           {/* ── 02 — Projects (Spotlight Card Deck) ── */}
-          <section id="projects" className="scroll-mt-16 py-14">
+          <section id="projects" data-tour-section="projects" className="scroll-mt-16 py-14">
             <div className="mb-8 flex items-baseline justify-between gap-4">
               <h2 className="font-pixel text-sm text-gray-400">02 — projects</h2>
               <button
@@ -383,48 +410,50 @@ export function DashboardLayout() {
 
           {/* ── 03 — Experience & Stack Preview ── */}
           <section id="experience" className="py-14">
-            <div className="mb-6 flex items-baseline justify-between gap-4">
-              <h2 className="font-pixel text-sm text-gray-400">03 — experience</h2>
-              <button
-                type="button"
-                onClick={openExperienceModal}
-                aria-label="Open full experience and professional journey modal"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
-              >
-                <span>full history</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block animate-arrow-nudge transition-transform duration-200 group-hover:translate-x-1"
+            <div data-tour-section="experience">
+              <div className="mb-6 flex items-baseline justify-between gap-4">
+                <h2 className="font-pixel text-sm text-gray-400">03 — experience</h2>
+                <button
+                  type="button"
+                  onClick={openExperienceModal}
+                  aria-label="Open full experience and professional journey modal"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
                 >
-                  →
-                </span>
-              </button>
-            </div>
-
-            <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-white/10 dark:border-white/10">
-              {experience
-                .filter((exp) => exp.id !== 'freelance-pcalley')
-                .map((exp) => (
-                  <div
-                    key={exp.id}
-                    onClick={openExperienceModal}
-                    className="group grid grid-cols-12 items-baseline gap-3 py-2.5 hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  <span>full history</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block animate-arrow-nudge transition-transform duration-200 group-hover:translate-x-1"
                   >
-                    <div className="col-span-3 sm:col-span-2 font-mono text-[11px] text-gray-400">
-                      {exp.year}
+                    →
+                  </span>
+                </button>
+              </div>
+
+              <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-white/10 dark:border-white/10">
+                {experience
+                  .filter((exp) => exp.id !== 'freelance-pcalley')
+                  .map((exp) => (
+                    <div
+                      key={exp.id}
+                      onClick={openExperienceModal}
+                      className="group grid grid-cols-12 items-baseline gap-3 py-2.5 hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    >
+                      <div className="col-span-3 sm:col-span-2 font-mono text-[11px] text-gray-400">
+                        {exp.year}
+                      </div>
+                      <div className="col-span-9 sm:col-span-6 text-[14px] font-medium text-black dark:text-white leading-snug">
+                        {exp.role}
+                      </div>
+                      <div className="col-span-12 sm:col-span-4 text-[13px] text-gray-500 dark:text-gray-400 sm:text-right">
+                        {exp.company}
+                      </div>
                     </div>
-                    <div className="col-span-9 sm:col-span-6 text-[14px] font-medium text-black dark:text-white leading-snug">
-                      {exp.role}
-                    </div>
-                    <div className="col-span-12 sm:col-span-4 text-[13px] text-gray-500 dark:text-gray-400 sm:text-right">
-                      {exp.company}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+              </div>
             </div>
 
             {/* Homepage Stack Preview */}
-            <div id="stack" className="mt-7 scroll-mt-20">
+            <div id="stack" data-tour-section="stack" className="mt-7 scroll-mt-20">
               <div className="mb-4 flex items-baseline justify-between gap-4">
                 <h3 className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Stack</h3>
                 <button
@@ -470,7 +499,7 @@ export function DashboardLayout() {
           </section>
 
           {/* ── 04 — Certifications ── */}
-          <section id="certifications" className="scroll-mt-16 py-14">
+          <section id="certifications" data-tour-section="certifications" className="scroll-mt-16 py-14">
             <div id="certificates" className="mb-8 flex items-baseline justify-between gap-4 scroll-mt-20">
               <h2 className="font-pixel text-sm text-gray-400">04 — certifications</h2>
               <button
@@ -573,13 +602,21 @@ export function DashboardLayout() {
             </div>
           </section>
 
-          {/* ── 06 — Affiliations ── */}
-          <section id="affiliations" className="py-14">
+          {/* ── 06 — Affiliations & Achievements ── */}
+          <section id="affiliations" data-tour-section="achievements" className="py-14">
+            <span id="achievements" className="sr-only" aria-hidden="true" />
             <div className="mb-7 flex items-baseline justify-between">
               <h2 className="font-pixel text-sm text-gray-400">06 — affiliations</h2>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                networks →
-              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.play('pop')
+                  setIsHackathonsOpen(true)
+                }}
+                className="font-mono text-[11px] uppercase tracking-wider text-gray-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+              >
+                achievements →
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -615,8 +652,9 @@ export function DashboardLayout() {
             </div>
           </section>
 
-          {/* ── 07 — GitHub Heatmap (Halftone Contribution Graph) ── */}
-          <section id="github" className="py-14">
+          {/* ── 07 — GitHub & Contact ── */}
+          <section id="github" data-tour-section="contact" className="py-14">
+            <span id="contact" className="sr-only" aria-hidden="true" />
             <div className="mb-6 flex items-baseline justify-between">
               <h2 className="font-pixel text-sm text-gray-400">07 — github</h2>
               <a
@@ -661,9 +699,28 @@ export function DashboardLayout() {
               </svg>
             </a>
 
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-gray-400">
-              2,689 contributions in the last year
-            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200/70 pt-4 dark:border-white/10">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-gray-400">
+                2,689 contributions in the last year
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.play('pop')
+                  setIsEmailOpen(true)
+                }}
+                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer"
+              >
+                <span>get in touch</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </button>
+            </div>
           </section>
 
           {/* Bottom Halftone Fade */}
