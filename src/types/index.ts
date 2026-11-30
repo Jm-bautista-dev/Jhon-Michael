@@ -48,8 +48,12 @@ export interface ProjectRepoStats {
 export interface Project {
   id: string
   name: string
+  fullName?: string
   description: string
   longDescription: string
+  problemStatement?: string
+  objectives?: string[]
+  contributions?: string[]
   displayUrl: string
   url?: string
   github?: string

@@ -53,7 +53,15 @@ export function ProjectMediaCarousel({ images, alt, category, autoPlay = false }
 
   return (
     <>
-      <div className="group/carousel relative aspect-16/10 w-full overflow-hidden bg-gray-900 sm:aspect-video">
+      <div className="group/carousel relative aspect-16/10 w-full overflow-hidden bg-[#0c0c10] sm:aspect-video">
+        {/* Subtle blurred background backdrop so portrait mobile screenshots look framed and never distort */}
+        <img
+          src={getImageUrl(current)}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
+        />
+
         <AnimatePresence mode="wait">
           <motion.img
             key={current}
@@ -61,13 +69,13 @@ export function ProjectMediaCarousel({ images, alt, category, autoPlay = false }
             alt={`${alt} screenshot ${index + 1}`}
             loading="lazy"
             decoding="async"
-            initial={{ opacity: 0, scale: 1.03 }}
+            initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: loaded[index] ? 1 : 0, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: easeOut }}
+            transition={{ duration: 0.3, ease: easeOut }}
             onLoad={() => setLoaded((prev) => ({ ...prev, [index]: true }))}
             onClick={() => openLightbox(index)}
-            className="absolute inset-0 h-full w-full object-cover cursor-zoom-in"
+            className="relative z-1 h-full w-full object-contain cursor-zoom-in"
           />
         </AnimatePresence>
 

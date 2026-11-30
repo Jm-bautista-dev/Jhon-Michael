@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { soundManager } from '../../lib/sounds'
 import { getAssetUrl } from '../../lib/assets'
 import { allProjects } from '../../data/projects'
+import type { Project } from '../../types'
 import { ImageLightboxModal, type LightboxState } from './ImageLightboxModal'
+import { ProjectModal } from './ProjectModal'
 
 interface DeckProject {
   id: string
@@ -24,7 +26,8 @@ const DECK_PROJECTS: DeckProject[] = [
     badge: '#1 POS & Analytics System',
     tags: ['Full-Stack', 'MySQL'],
     icon: '/projects/landingpage.jpg',
-    description: 'Restaurant operations, point-of-sale, and inventory management system with real-time stock tracking and business analytics.',
+    description:
+      'An offline & cloud-ready POS & inventory management system with real-time stock tracking and business analytics.',
     liveUrl: 'https://makidesuoperation.site/',
     githubUrl: 'https://github.com/Jm-bautista-dev/Updated-Capstone-Project',
   },
@@ -34,8 +37,9 @@ const DECK_PROJECTS: DeckProject[] = [
     title: 'Lambac Coffee Roastery',
     badge: '#1 Mobile Ordering System',
     tags: ['Flutter', 'PayMongo'],
-    icon: '/projects/lambac-icon.jpg',
-    description: 'Cross-platform mobile ordering, pickup scheduling, and customer communication system with PayMongo GCash payments and analytics.',
+    icon: '/projects/lambac-home-light.jpg',
+    description:
+      'An integrated coffee shop mobile ordering and customer communication system featuring product browsing, pickup ordering, payment integration, and business management capabilities.',
     liveUrl: 'https://lambac-coffee-roastery.web.app',
     githubUrl: 'https://github.com/Jm-bautista-dev/LambacApp',
   },
@@ -46,7 +50,8 @@ const DECK_PROJECTS: DeckProject[] = [
     badge: '#1 AI Productivity Tool',
     tags: ['Laravel', 'Tailwind'],
     icon: '/projects/resumeai.jpg',
-    description: 'AI-assisted resume builder that helps users generate structured, professional resumes through guided forms and real-time preview.',
+    description:
+      'An AI-assisted resume builder that helps users generate structured, professional resumes through guided input forms and real-time preview.',
     githubUrl: 'https://github.com/Jm-bautista-dev/ResumeAi',
   },
 ]
@@ -59,11 +64,33 @@ export function ProjectDeck({ onNavigateToProjects }: ProjectDeckProps) {
   // centerIndex stores which project index is currently in the center
   const [centerIdx, setCenterIdx] = useState(0)
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   const handleCardClick = (targetIdx: number) => {
-    if (targetIdx === centerIdx) return
+    if (targetIdx === centerIdx) {
+      const proj = DECK_PROJECTS[targetIdx]
+      const matched = proj.projectDataId
+        ? allProjects.find((p) => p.id === proj.projectDataId)
+        : undefined
+      if (matched) {
+        soundManager.play('pop')
+        setSelectedProject(matched)
+      }
+      return
+    }
     soundManager.play('pop')
     setCenterIdx(targetIdx)
+  }
+
+  const handleOpenDetails = (e: React.MouseEvent, proj: DeckProject) => {
+    e.stopPropagation()
+    const matched = proj.projectDataId
+      ? allProjects.find((p) => p.id === proj.projectDataId)
+      : undefined
+    if (matched) {
+      soundManager.play('pop')
+      setSelectedProject(matched)
+    }
   }
 
   const handlePreviewImage = (e: React.MouseEvent, proj: DeckProject) => {
@@ -164,14 +191,14 @@ export function ProjectDeck({ onNavigateToProjects }: ProjectDeckProps) {
 
               {/* Buttons */}
               <div className="mt-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {proj.liveUrl && (
                     <a
                       href={proj.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-black px-3 py-1.5 font-mono text-[11px] font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-black px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 transition-colors"
                     >
                       <span>Live Demo</span>
                       <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none">
@@ -185,10 +212,19 @@ export function ProjectDeck({ onNavigateToProjects }: ProjectDeckProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 dark:border-white/20 px-3 py-1.5 font-mono text-[11px] font-medium text-gray-700 dark:text-gray-300 hover:border-black dark:hover:border-white transition-colors"
+                      className="inline-flex items-center gap-1 rounded-lg border border-gray-300 dark:border-white/20 px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-gray-700 dark:text-gray-300 hover:border-black dark:hover:border-white transition-colors"
                     >
                       <span>Code ↗</span>
                     </a>
+                  )}
+                  {proj.projectDataId && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleOpenDetails(e, proj)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-gray-700 hover:border-black hover:text-black dark:border-white/15 dark:bg-white/5 dark:text-gray-300 dark:hover:border-white dark:hover:text-white transition-colors cursor-pointer"
+                    >
+                      <span>Details</span>
+                    </button>
                   )}
                 </div>
 
@@ -199,8 +235,8 @@ export function ProjectDeck({ onNavigateToProjects }: ProjectDeckProps) {
                       e.stopPropagation()
                       onNavigateToProjects()
                     }}
-                    aria-label="Navigate to all projects"
-                    className="group/btn inline-flex items-center gap-1 rounded-lg px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer"
+                    aria-label="Open all projects modal"
+                    className="group/btn inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer"
                   >
                     <span>All</span>
                     <span className="inline-block transition-transform duration-200 group-hover/btn:translate-x-0.5">→</span>
@@ -211,6 +247,11 @@ export function ProjectDeck({ onNavigateToProjects }: ProjectDeckProps) {
           )
         })}
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
 
       <ImageLightboxModal lightbox={lightbox} onClose={() => setLightbox(null)} />
     </>

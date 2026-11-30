@@ -145,12 +145,47 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   {project.name}
                 </h2>
+                {project.fullName && project.fullName !== project.name && (
+                  <p className="mt-1 font-mono text-xs font-medium text-gray-500 dark:text-gray-400 sm:text-sm">
+                    {project.fullName}
+                  </p>
+                )}
                 <p className="mt-2 font-serif text-base italic text-muted sm:text-lg">
                   &ldquo;{project.tagline}&rdquo;
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[15px] sm:leading-7">
                   {project.longDescription}
                 </p>
+
+                {project.problemStatement && (
+                  <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                    <h3 className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                      Problem &amp; Business Need Addressed
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-gray-700 dark:text-gray-300 sm:text-sm">
+                      {project.problemStatement}
+                    </p>
+                  </div>
+                )}
+
+                {project.objectives && project.objectives.length > 0 && (
+                  <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                    <h3 className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                      Project Objectives
+                    </h3>
+                    <ul className="mt-2 space-y-1.5">
+                      {project.objectives.map((obj) => (
+                        <li
+                          key={obj}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-gray-700 dark:text-gray-300 sm:text-sm"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                          <span>{obj}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.url && (
@@ -230,6 +265,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       ))}
                     </div>
                   </div>
+
+                  {project.contributions && project.contributions.length > 0 && (
+                    <div>
+                      <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-foreground">
+                        My Development Contributions
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {project.contributions.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-sm leading-relaxed text-muted"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black dark:bg-white" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {project.repoStats && (
                     <div>
