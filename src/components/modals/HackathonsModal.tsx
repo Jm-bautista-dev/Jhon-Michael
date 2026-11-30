@@ -31,68 +31,65 @@ export function HackathonsModal({ isOpen, onClose }: HackathonsModalProps) {
 
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Competitions &amp; Honors</p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Competitions &amp; Academic Background</p>
             <h2 className="mt-3 font-pixel text-2xl leading-none text-black dark:text-white">
-              Award <span className="text-gray-300 dark:text-gray-600">&amp;</span> Hackathon Wins
+              Achievements <span className="text-gray-300 dark:text-gray-600">&amp;</span> Highlights
             </h2>
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Selected highlights</span>
+          <span className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Verified records</span>
         </div>
 
-        {/* Featured Win 1 */}
+        {/* Featured Competition Placement */}
         <div className="group mt-5 block overflow-hidden rounded-xl border border-black bg-black p-5 text-white dark:border-white/20 dark:bg-white/5">
           <div className="flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-300">
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
                 <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4zM7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              2nd Place Winner · 2026
+              2nd Place · May 2026
             </span>
             <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white">
-              Featured
+              Cybersecurity
             </span>
           </div>
-          <h3 className="mt-3 text-[17px] font-semibold">Cybersecurity CCSLYMPICS 2026</h3>
+          <h3 className="mt-3 text-[17px] font-semibold">CCSLYMPICS 2026 — 2nd Place, Cybersecurity Competition</h3>
           <p className="mt-1.5 text-xs text-gray-300">
-            Competed in network security, vulnerability defense, and penetration testing scenarios.
+            Awarded Certificate of Recognition (LU:AA-CE-281.02.02) during CCSLympics 2026: Orbis Intellectus at Laguna University.
           </p>
         </div>
 
-        {/* Featured Win 2 */}
+        {/* Academic Specialization */}
         <div className="group mt-3 block overflow-hidden rounded-xl border border-black bg-black p-5 text-white dark:border-white/20 dark:bg-white/5">
           <div className="flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-300">
-              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
-                <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4zM7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              Champion · 2025
+              🎓 Academic Specialization
             </span>
             <span className="rounded-full bg-white/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white">
-              National
+              BSIT
             </span>
           </div>
-          <h3 className="mt-3 text-[17px] font-semibold">OpenGov Hackathon Champion</h3>
+          <h3 className="mt-3 text-[17px] font-semibold">Laguna University — BSIT Specialization in Business Analytics</h3>
           <p className="mt-1.5 text-xs text-gray-300">
-            DICT national initiative developing open governance tools and public sector digital workflows.
+            Focusing on full-stack web &amp; mobile application development, database design, descriptive/predictive/prescriptive analytics, and information security.
           </p>
         </div>
 
-        <p className="mb-3 mt-7 font-mono text-[11px] uppercase tracking-wider text-gray-400">Other achievements</p>
+        <p className="mb-3 mt-7 font-mono text-[11px] uppercase tracking-wider text-gray-400">Competition &amp; Development Highlights</p>
         <div className="grid gap-2.5 sm:grid-cols-2">
           <div className="flex flex-col rounded-xl border border-gray-200 p-3.5 dark:border-white/10 dark:hover:border-white/30 transition-colors">
             <div className="flex items-start justify-between gap-2">
-              <h4 className="text-[13px] font-medium leading-snug text-black dark:text-white">PH100 List of Brightest Minds</h4>
-              <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black">Honoree</span>
+              <h4 className="text-[13px] font-medium leading-snug text-black dark:text-white">Data and Democracy Hackathon</h4>
+              <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black">Participant</span>
             </div>
-            <span className="mt-auto pt-2.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">StellarPH · 2025</span>
+            <span className="mt-auto pt-2.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">YNFORM &amp; CYAN, Inc. · Oct 2024</span>
           </div>
 
           <div className="flex flex-col rounded-xl border border-gray-200 p-3.5 dark:border-white/10 dark:hover:border-white/30 transition-colors">
             <div className="flex items-start justify-between gap-2">
-              <h4 className="text-[13px] font-medium leading-snug text-black dark:text-white">Major Capstone System Lead</h4>
-              <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black">Lead Dev</span>
+              <h4 className="text-[13px] font-medium leading-snug text-black dark:text-white">CCS IT Skills Olympics (Python)</h4>
+              <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black">Participant</span>
             </div>
-            <span className="mt-auto pt-2.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">Laguna University · 2026</span>
+            <span className="mt-auto pt-2.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">Laguna University · Oct 2024</span>
           </div>
         </div>
       </div>

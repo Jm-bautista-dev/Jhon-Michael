@@ -48,7 +48,7 @@ export function AskOverlay({ isOpen, onClose }: AskOverlayProps) {
     } else if (q.includes('experience') || q.includes('background') || q.includes('school')) {
       setAnswer('JM is an IT student at Laguna University majoring in Business Analytics, actively shipping full-stack systems and competing in cybersecurity.')
     } else if (q.includes('hackathon') || q.includes('award') || q.includes('win')) {
-      setAnswer('2nd Place Winner at Cybersecurity CCSLYMPICS 2026, and DICT OpenGov Hackathon Champion 2025.')
+      setAnswer('CCSLYMPICS 2026 — 2nd Place in the Cybersecurity Competition at Laguna University, alongside participation in the YNFORM Data & Democracy Hackathon and CCS IT Skills Olympics.')
     } else {
       setAnswer(`I heard "${query}". JM builds modern web apps, full-stack systems, and explores AI. Explore the page or email jmbautistaa0428@gmail.com!`)
     }

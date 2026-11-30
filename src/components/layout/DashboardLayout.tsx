@@ -16,6 +16,7 @@ import { GuidedCursor } from './GuidedCursor'
 import { ProjectDeck } from '../projects/ProjectDeck'
 import { ProjectsGallery } from '../projects/ProjectsGallery'
 import { TechnicalStackShowcase } from '../profile/TechnicalStackShowcase'
+import { ExperienceHistoryShowcase } from '../profile/ExperienceHistoryShowcase'
 import { CertificationsGallery } from '../certifications/CertificationsGallery'
 import { ContentDialogModal } from '../ui/ContentDialogModal'
 import { EmailModal } from '../modals/EmailModal'
@@ -47,7 +48,7 @@ export function DashboardLayout() {
   const [guidePos, setGuidePos] = useState<{ x: number; y: number } | null>(null)
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
   const [activeContentModal, setActiveContentModal] = useState<
-    'projects' | 'stack' | 'certificates' | null
+    'projects' | 'stack' | 'certificates' | 'experience' | null
   >(null)
 
   const openProjectsModal = useCallback(() => {
@@ -65,16 +66,13 @@ export function DashboardLayout() {
     setActiveContentModal('certificates')
   }, [])
 
-  const closeContentModal = useCallback(() => {
-    setActiveContentModal(null)
+  const openExperienceModal = useCallback(() => {
+    soundManager.play('pop')
+    setActiveContentModal('experience')
   }, [])
 
-  const navigateToProjectsSection = useCallback(() => {
-    soundManager.play('click')
-    const el = document.getElementById('projects')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+  const closeContentModal = useCallback(() => {
+    setActiveContentModal(null)
   }, [])
 
   useEffect(() => {
@@ -232,29 +230,29 @@ export function DashboardLayout() {
               <div className="group flex min-w-0 flex-col items-start gap-1.5 pr-3 sm:flex-row sm:items-center sm:gap-3 sm:pr-5">
                 <span className="flex h-8 shrink-0 items-center text-lg">🛡️</span>
                 <span className="min-w-0 font-mono leading-tight">
-                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">CCSLYMPICS</span>
-                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px]">
-                    2nd Place Winner
+                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">CCSLYMPICS 2026</span>
+                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px] truncate">
+                    2nd Place · Cybersecurity
                   </span>
                 </span>
               </div>
 
               <div className="group flex min-w-0 flex-col items-start gap-1.5 px-3 sm:flex-row sm:items-center sm:gap-3 sm:px-5">
-                <span className="flex h-8 shrink-0 items-center text-lg">🏆</span>
+                <span className="flex h-8 shrink-0 items-center text-lg">🎓</span>
                 <span className="min-w-0 font-mono leading-tight">
-                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">DICT OpenGov</span>
-                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px]">
-                    Champion · 2025
+                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">Laguna University</span>
+                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px] truncate">
+                    BSIT · Business Analytics
                   </span>
                 </span>
               </div>
 
               <div className="group flex min-w-0 flex-col items-start gap-1.5 pl-3 sm:flex-row sm:items-center sm:gap-3 sm:pl-5">
-                <span className="flex h-8 shrink-0 items-center text-lg">🎓</span>
+                <span className="flex h-8 shrink-0 items-center text-lg">💻</span>
                 <span className="min-w-0 font-mono leading-tight">
-                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">Laguna Univ</span>
-                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px]">
-                    BS IT Analytics
+                  <span className="block text-[12px] font-semibold text-black dark:text-white truncate">Full-Stack &amp; Mobile</span>
+                  <span className="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-wider text-gray-500 sm:text-[10px] truncate">
+                    Web &amp; App Development
                   </span>
                 </span>
               </div>
@@ -266,7 +264,7 @@ export function DashboardLayout() {
             <div className="py-6 pr-3 sm:pr-5">
               <button
                 type="button"
-                onClick={() => setIsCommunityOpen(true)}
+                onClick={openProjectsModal}
                 className="group block text-left cursor-pointer"
               >
                 <div className="flex items-center gap-1">
@@ -282,24 +280,21 @@ export function DashboardLayout() {
             </div>
 
             <div className="py-6 px-3 sm:px-5">
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navigateToProjectsSection()
-                }}
-                className="group block"
+              <button
+                type="button"
+                onClick={openStackModal}
+                className="group block text-left cursor-pointer"
               >
                 <div className="flex items-center gap-1">
-                  <span className="font-pixel text-lg leading-none text-black dark:text-white">4+ yrs</span>
+                  <span className="font-pixel text-lg leading-none text-black dark:text-white">Full-Stack</span>
                   <svg className="h-3 w-3 -translate-y-1 text-gray-300 transition-all group-hover:-translate-y-1.5 group-hover:translate-x-0.5 group-hover:text-black dark:group-hover:text-white" viewBox="0 0 16 16" fill="none">
                     <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div className="mt-2 font-mono text-[11px] uppercase tracking-wider text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors">
-                  shipping code
+                  &amp; mobile development
                 </div>
-              </a>
+              </button>
             </div>
 
             <div className="py-6 pl-3 sm:pl-5">
@@ -310,14 +305,14 @@ export function DashboardLayout() {
               >
                 <div className="flex items-center gap-1">
                   <span className="font-pixel text-lg leading-none text-black dark:text-white">
-                    2<span className="text-gray-300 dark:text-gray-600">x</span>
+                    2nd<span className="text-gray-400 dark:text-gray-500"> Place</span>
                   </span>
                   <svg className="h-3 w-3 -translate-y-1 text-gray-300 transition-all group-hover:-translate-y-1.5 group-hover:translate-x-0.5 group-hover:text-black dark:group-hover:text-white" viewBox="0 0 16 16" fill="none">
                     <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div className="mt-2 font-mono text-[11px] uppercase tracking-wider text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors">
-                  hackathons &amp; awards
+                  ccslympics cybersecurity
                 </div>
               </button>
             </div>
@@ -388,30 +383,44 @@ export function DashboardLayout() {
 
           {/* ── 03 — Experience & Stack Preview ── */}
           <section id="experience" className="py-14">
-            <div className="mb-6 flex items-baseline justify-between">
+            <div className="mb-6 flex items-baseline justify-between gap-4">
               <h2 className="font-pixel text-sm text-gray-400">03 — experience</h2>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                full history →
-              </span>
+              <button
+                type="button"
+                onClick={openExperienceModal}
+                aria-label="Open full experience and professional journey modal"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
+              >
+                <span>full history</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block animate-arrow-nudge transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </button>
             </div>
 
             <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-white/10 dark:border-white/10">
-              {experience.map((exp) => (
-                <div
-                  key={exp.id}
-                  className="group grid grid-cols-12 items-baseline gap-3 py-2.5 hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors"
-                >
-                  <div className="col-span-3 sm:col-span-2 font-mono text-[11px] text-gray-400">
-                    {exp.year}
+              {experience
+                .filter((exp) => exp.id !== 'freelance-pcalley')
+                .map((exp) => (
+                  <div
+                    key={exp.id}
+                    onClick={openExperienceModal}
+                    className="group grid grid-cols-12 items-baseline gap-3 py-2.5 hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  >
+                    <div className="col-span-3 sm:col-span-2 font-mono text-[11px] text-gray-400">
+                      {exp.year}
+                    </div>
+                    <div className="col-span-9 sm:col-span-6 text-[14px] font-medium text-black dark:text-white leading-snug">
+                      {exp.role}
+                    </div>
+                    <div className="col-span-12 sm:col-span-4 text-[13px] text-gray-500 dark:text-gray-400 sm:text-right">
+                      {exp.company}
+                    </div>
                   </div>
-                  <div className="col-span-9 sm:col-span-6 text-[14px] font-medium text-black dark:text-white leading-snug">
-                    {exp.role}
-                  </div>
-                  <div className="col-span-12 sm:col-span-4 text-[13px] text-gray-500 dark:text-gray-400 sm:text-right">
-                    {exp.company}
-                  </div>
-                </div>
-              ))}
+                ))}
             </div>
 
             {/* Homepage Stack Preview */}
@@ -580,27 +589,27 @@ export function DashboardLayout() {
                 </div>
                 <div>
                   <div className="text-[13px] font-medium leading-snug text-black dark:text-white">Laguna University</div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">Student &amp; Developer</div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">BSIT · Business Analytics</div>
                 </div>
               </div>
 
               <div className="group inline-flex items-center gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-lg dark:border-white/10 dark:bg-white/5">
-                  🏆
+                  🛡️
                 </div>
                 <div>
-                  <div className="text-[13px] font-medium leading-snug text-black dark:text-white">DICT OpenGov</div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">Hackathon Champion</div>
+                  <div className="text-[13px] font-medium leading-snug text-black dark:text-white">CCSLYMPICS 2026</div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">2nd Place · Cybersecurity Competition</div>
                 </div>
               </div>
 
               <div className="group inline-flex items-center gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-[18px] leading-none dark:border-white/10 dark:bg-white/5">
-                  🇵🇭
+                  💻
                 </div>
                 <div>
-                  <div className="text-[13px] font-medium leading-snug text-black dark:text-white">AppBuildersPH</div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">Active Builder</div>
+                  <div className="text-[13px] font-medium leading-snug text-black dark:text-white">Full-Stack &amp; Mobile</div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-gray-400">5+ Projects Built</div>
                 </div>
               </div>
             </div>
@@ -753,6 +762,17 @@ export function DashboardLayout() {
         badgeCount={`${certifications.length} credentials`}
       >
         <CertificationsGallery certifications={certifications} hideHeader />
+      </ContentDialogModal>
+
+      {/* 4. Complete Experience & Professional Journey Modal */}
+      <ContentDialogModal
+        isOpen={activeContentModal === 'experience'}
+        onClose={closeContentModal}
+        title="Experience & Professional Journey"
+        subtitle="Freelance client engagements, academic capstone systems, independent software development, and education."
+        badgeCount={`${experience.length} milestones`}
+      >
+        <ExperienceHistoryShowcase experiences={experience} projects={allProjects} />
       </ContentDialogModal>
     </div>
   )

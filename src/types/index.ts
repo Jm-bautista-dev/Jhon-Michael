@@ -98,12 +98,24 @@ export interface Recommendation {
   company: string
 }
 
+export type ExperienceCategory =
+  | 'Freelance & Client Projects'
+  | 'Academic Projects'
+  | 'Independent Projects'
+  | 'Education'
+
 export interface Experience {
   id: string
   role: string
+  projectTitle?: string
   company: string
   year: string
+  category?: ExperienceCategory
+  employmentType?: string[]
   summary?: string
+  responsibilities?: string[]
+  technologies?: string[]
+  relatedProjectId?: string
 }
 
 export interface Achievement {

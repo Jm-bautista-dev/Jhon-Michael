@@ -25,7 +25,7 @@ const DECK_PROJECTS: DeckProject[] = [
     title: 'Maki Desu – POS & Inventory',
     badge: '#1 POS & Analytics System',
     tags: ['Full-Stack', 'MySQL'],
-    icon: '/projects/landingpage.jpg',
+    icon: '/projects/makidesu-logo.jpg',
     description:
       'An offline & cloud-ready POS & inventory management system with real-time stock tracking and business analytics.',
     liveUrl: 'https://makidesuoperation.site/',
@@ -44,15 +44,14 @@ const DECK_PROJECTS: DeckProject[] = [
     githubUrl: 'https://github.com/Jm-bautista-dev/LambacApp',
   },
   {
-    id: 'resume-ai',
-    projectDataId: '2',
-    title: 'ResumeAI – Resume Builder',
-    badge: '#1 AI Productivity Tool',
-    tags: ['Laravel', 'Tailwind'],
-    icon: '/projects/resumeai.jpg',
+    id: 'pcalley',
+    projectDataId: 'pcalley',
+    title: 'Pcalley – Retail POS & Analytics',
+    badge: '#1 Prescriptive Analytics POS',
+    tags: ['Laravel', 'React'],
+    icon: '/projects/pcalley-logo.jpg',
     description:
-      'An AI-assisted resume builder that helps users generate structured, professional resumes through guided input forms and real-time preview.',
-    githubUrl: 'https://github.com/Jm-bautista-dev/ResumeAi',
+      'Multi-branch computer hardware POS, inventory control, financial telemetry, and prescriptive business analytics in one integrated system.',
   },
 ]
 
