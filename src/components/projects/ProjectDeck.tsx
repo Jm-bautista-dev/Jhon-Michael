@@ -40,7 +40,7 @@ const DECK_PROJECTS: DeckProject[] = [
     icon: '/projects/lambac-icon.jpg',
     description:
       'An integrated coffee shop mobile ordering and customer communication system featuring product browsing, pickup ordering, payment integration, and business management capabilities.',
-    liveUrl: 'https://lambac-coffee-roastery.web.app',
+    liveUrl: 'https://play.google.com/apps/testing/com.lambac.coffeeroastery',
     githubUrl: 'https://github.com/Jm-bautista-dev/LambacApp',
   },
   {

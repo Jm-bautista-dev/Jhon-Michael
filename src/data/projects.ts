@@ -76,8 +76,8 @@ const rawProjects: Project[] = [
       'Order management workflow and customer-to-barista communication features',
       'Business analytics dashboard and reporting functionality for tracking sales and order metrics',
     ],
-    displayUrl: 'lambac-coffee-roastery.web.app',
-    url: 'https://lambac-coffee-roastery.web.app',
+    displayUrl: 'https://play.google.com/apps/testing/com.lambac.coffeeroastery',
+    url: 'https://play.google.com/apps/testing/com.lambac.coffeeroastery',
     github: 'https://github.com/Jm-bautista-dev/LambacApp',
     tags: [
       'Flutter',
