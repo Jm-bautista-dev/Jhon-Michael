@@ -230,14 +230,14 @@ export function MobileNav({
                 Certifications
               </a>
               <a
-                href="#recommendations"
+                href="#testimonials"
                 onClick={(e) => {
                   e.preventDefault()
-                  scrollTo('recommendations')
+                  scrollTo('testimonials')
                 }}
                 className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
               >
-                Recommendations
+                Testimonials
               </a>
             </div>
 

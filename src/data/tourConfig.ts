@@ -197,6 +197,7 @@ export const HASH_TO_TOUR_SECTION: Record<string, TourSectionId> = {
   stack: 'stack',
   certifications: 'certifications',
   certificates: 'certifications',
+  testimonials: 'achievements',
   recommendations: 'achievements',
   affiliations: 'achievements',
   achievements: 'achievements',

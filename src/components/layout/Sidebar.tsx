@@ -217,14 +217,14 @@ export function Sidebar({
             Certifications
           </a>
           <a
-            href="#recommendations"
+            href="#testimonials"
             onClick={(e) => {
               e.preventDefault()
-              scrollTo('recommendations')
+              scrollTo('testimonials')
             }}
             className="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors"
           >
-            Recommendations
+            Testimonials
           </a>
           <a
             href="#affiliations"

@@ -94,8 +94,9 @@ export interface Recommendation {
   id: string
   quote: string
   author: string
+  initials?: string
   role: string
-  company: string
+  company?: string
 }
 
 export type ExperienceCategory =

@@ -71,7 +71,7 @@ export function CertificationsRecommendations({
         </Card>
 
         <Card className="flex flex-col">
-          <SectionHeader title="Recommendations" />
+          <SectionHeader title="Testimonials" />
           <div className="flex flex-1 flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.blockquote
@@ -88,7 +88,7 @@ export function CertificationsRecommendations({
                 <footer className="mt-4 border-t border-border pt-3">
                   <p className="font-semibold text-foreground">{current.author}</p>
                   <p className="text-sm text-muted">
-                    {current.role} at {current.company}
+                    {current.company ? `${current.role} · ${current.company}` : current.role}
                   </p>
                 </footer>
               </motion.blockquote>
@@ -100,7 +100,7 @@ export function CertificationsRecommendations({
                   key={rec.id}
                   type="button"
                   onClick={() => setActiveRec(i)}
-                  aria-label={`Show recommendation from ${rec.author}`}
+                  aria-label={`Show testimonial from ${rec.author}`}
                   className={cn(
                     'h-2 rounded-full transition-all duration-300',
                     i === activeRec ? 'w-6 bg-foreground' : 'w-2 bg-border-strong hover:bg-muted',

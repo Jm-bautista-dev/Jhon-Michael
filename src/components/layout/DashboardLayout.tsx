@@ -563,10 +563,11 @@ export function DashboardLayout() {
             </div>
           </section>
 
-          {/* ── 05 — Recommendations ── */}
-          <section id="recommendations" className="py-14">
+          {/* ── 05 — Testimonials ── */}
+          <section id="testimonials" className="py-14">
+            <span id="recommendations" className="sr-only" aria-hidden="true" />
             <div className="mb-8 flex items-baseline justify-between">
-              <h2 className="font-pixel text-sm text-gray-400">05 — recommendations</h2>
+              <h2 className="font-pixel text-sm text-gray-400">05 — testimonials</h2>
               <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
                 all feedback →
               </span>
@@ -586,14 +587,14 @@ export function DashboardLayout() {
                   </p>
                   <div className="mt-4 flex items-center gap-2.5 border-t border-gray-100 dark:border-white/10 pt-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 font-mono text-[10px] font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">
-                      {rec.author.split(' ').map((n) => n[0]).join('')}
+                      {rec.initials ?? rec.author.split(' ').map((n) => n[0]).join('')}
                     </div>
                     <div className="min-w-0">
                       <div className="truncate text-[12px] font-semibold text-black dark:text-white">
                         {rec.author}
                       </div>
                       <div className="truncate font-mono text-[9px] uppercase tracking-wider text-gray-400">
-                        {rec.role} · {rec.company}
+                        {rec.company ? `${rec.role} · ${rec.company}` : rec.role}
                       </div>
                     </div>
                   </div>

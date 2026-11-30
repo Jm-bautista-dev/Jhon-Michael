@@ -265,16 +265,17 @@ export const recommendations: Recommendation[] = [
   {
     id: '1',
     quote: 'Worked well in developing system features and improving the overall user experience of our project. Demonstrated strong willingness to learn modern technologies.',
-    author: 'Capstone Teammate',
-    role: 'Project Member',
+    author: 'Erjen Joseph Alad',
+    initials: 'EA',
+    role: 'Capstone Project Teammate',
     company: 'Laguna University',
   },
   {
     id: '2',
     quote: 'JM showed good problem-solving skills during project development and was able to adapt quickly to technical challenges.',
-    author: 'Professor',
-    role: 'IT Instructor',
-    company: 'Laguna University',
+    author: 'Maerelle Pauleen Nacora',
+    initials: 'MN',
+    role: 'Client',
   },
 ]
 
