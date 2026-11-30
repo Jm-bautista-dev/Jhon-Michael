@@ -46,6 +46,12 @@ function IssuerLogoBadge({ badge }: { badge?: Certification['issuerBadge'] }) {
           LU · CCS
         </span>
       )
+    case 'ynform':
+      return (
+        <span className="inline-flex h-7 items-center rounded-md border border-indigo-500/30 bg-indigo-950 px-2 font-mono text-[10px] font-bold tracking-wider text-indigo-200">
+          YNFORM · EU
+        </span>
+      )
     default:
       return (
         <span className="inline-flex h-7 items-center rounded-md border border-gray-300 bg-gray-100 px-2 font-mono text-[10px] font-semibold text-gray-700 dark:border-white/15 dark:bg-white/10 dark:text-gray-200">

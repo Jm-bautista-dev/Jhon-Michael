@@ -83,7 +83,7 @@ export interface Certification {
   skills: string[]
   credentialId?: string
   verifyUrl?: string
-  issuerBadge?: 'aws' | 'ibm' | 'rutgers' | 'lu'
+  issuerBadge?: 'aws' | 'ibm' | 'rutgers' | 'lu' | 'ynform'
   /** PDF filename in public/certificates/ or full path e.g. /certificates/file.pdf */
   pdf?: string
   /** Optional PNG/JPG/SVG preview; falls back to inline PDF viewer */
