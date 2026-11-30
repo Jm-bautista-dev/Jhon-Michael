@@ -151,7 +151,9 @@ const rawProjects: Project[] = [
       'Implemented the Sales & Gross Profit financial report module tracking revenue, COGS, gross margin percentages, and daily/monthly telemetry charts',
       'Created the Sales Forecasting and Prescriptive Analytics engines generating actionable directives for high-demand restocks, overstock warnings, and purchasing cadence',
     ],
-    displayUrl: 'PC Alley Integrated Systems',
+    displayUrl: 'https://pcalley.shop/',
+    url: 'https://pcalley.shop/',
+    github: 'https://github.com/Jm-bautista-dev/Pc-Alley-Management-System',
     tags: [
       'React.js',
       'TypeScript',

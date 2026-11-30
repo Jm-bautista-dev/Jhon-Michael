@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import {
+  ArrowUpRight,
   Briefcase,
   Calendar,
   CheckCircle2,
@@ -301,6 +302,30 @@ export function ExperienceHistoryShowcase({
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
+                              {connectedProject.url && (
+                                <a
+                                  href={connectedProject.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-gray-700 transition-colors hover:border-black hover:text-black dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white dark:hover:text-white"
+                                >
+                                  <span>Live Demo</span>
+                                  <ArrowUpRight className="h-3.5 w-3.5" />
+                                </a>
+                              )}
+
+                              {connectedProject.github && (
+                                <a
+                                  href={connectedProject.github}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-gray-700 transition-colors hover:border-black hover:text-black dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:border-white dark:hover:text-white"
+                                >
+                                  <Code2 className="h-3.5 w-3.5" />
+                                  <span>GitHub</span>
+                                </a>
+                              )}
+
                               <button
                                 type="button"
                                 onClick={() => handleOpenLightbox(connectedProject, 0)}
