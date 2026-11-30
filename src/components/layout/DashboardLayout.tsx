@@ -1,5 +1,12 @@
-import { useState } from 'react'
-import { profile, experience, recommendations } from '../../data/profile'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  profile,
+  experience,
+  recommendations,
+  allProjects,
+  allSkillCategories,
+  corePreviewSkills,
+} from '../../data/profile'
 import { certifications } from '../../data/certifications'
 import { HalftoneBackdrop } from './HalftoneBackdrop'
 import { Sidebar } from './Sidebar'
@@ -7,6 +14,9 @@ import { MobileNav } from './MobileNav'
 import { ProfileGaze } from './ProfileGaze'
 import { GuidedCursor } from './GuidedCursor'
 import { ProjectDeck } from '../projects/ProjectDeck'
+import { ProjectsGallery } from '../projects/ProjectsGallery'
+import { TechnicalStackShowcase } from '../profile/TechnicalStackShowcase'
+import { CertificationsGallery } from '../certifications/CertificationsGallery'
 import { EmailModal } from '../modals/EmailModal'
 import { CommunityModal } from '../modals/CommunityModal'
 import { HackathonsModal } from '../modals/HackathonsModal'
@@ -35,6 +45,65 @@ export function DashboardLayout() {
   const [isResourcesOpen, setIsResourcesOpen] = useState(false)
   const [guidePos, setGuidePos] = useState<{ x: number; y: number } | null>(null)
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null)
+  const galleryRef = useRef<HTMLDivElement>(null)
+  const stackRef = useRef<HTMLDivElement>(null)
+  const certificatesRef = useRef<HTMLDivElement>(null)
+
+  const navigateToProjectsSection = useCallback((target: 'section' | 'gallery' = 'gallery') => {
+    soundManager.play('click')
+    if (window.location.hash !== '#projects') {
+      window.history.pushState(null, '', '#projects')
+    }
+    const el = target === 'gallery' && galleryRef.current
+      ? galleryRef.current
+      : document.getElementById('projects')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const navigateToStackSection = useCallback(() => {
+    soundManager.play('click')
+    if (window.location.hash !== '#stack') {
+      window.history.pushState(null, '', '#stack')
+    }
+    const el = stackRef.current || document.getElementById('stack')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const navigateToCertificatesSection = useCallback(() => {
+    soundManager.play('click')
+    if (window.location.hash !== '#certificates') {
+      window.history.pushState(null, '', '#certificates')
+    }
+    const el = certificatesRef.current || document.getElementById('certificates')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleHashNavigation = () => {
+      const rawHash = window.location.hash.replace(/^#\/?/, '')
+      if (!rawHash) return
+      const targetEl = document.getElementById(rawHash)
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 60)
+      }
+    }
+
+    handleHashNavigation()
+    window.addEventListener('hashchange', handleHashNavigation)
+    window.addEventListener('popstate', handleHashNavigation)
+    return () => {
+      window.removeEventListener('hashchange', handleHashNavigation)
+      window.removeEventListener('popstate', handleHashNavigation)
+    }
+  }, [])
 
   const blogPosts = [
     {
@@ -55,23 +124,6 @@ export function DashboardLayout() {
       summary: 'Writing clean code is half the battle; understanding network vulnerabilities, input sanitation, and auth flows is what makes it resilient.',
       date: 'Aug 2026',
     },
-  ]
-
-  const stackSkills = [
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'Python',
-    'Flask',
-    'PHP',
-    'Laravel',
-    'MySQL',
-    'Tailwind CSS',
-    'Docker',
-    'REST APIs',
-    'Cybersecurity',
-    'Chart.js',
   ]
 
   return (
@@ -237,7 +289,14 @@ export function DashboardLayout() {
             </div>
 
             <div className="py-6 px-3 sm:px-5">
-              <a href="#projects" className="group block">
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateToProjectsSection('section')
+                }}
+                className="group block"
+              >
                 <div className="flex items-center gap-1">
                   <span className="font-pixel text-lg leading-none text-black dark:text-white">4+ yrs</span>
                   <svg className="h-3 w-3 -translate-y-1 text-gray-300 transition-all group-hover:-translate-y-1.5 group-hover:translate-x-0.5 group-hover:text-black dark:group-hover:text-white" viewBox="0 0 16 16" fill="none">
@@ -311,16 +370,53 @@ export function DashboardLayout() {
             </div>
           </section>
 
-          {/* ── 02 — Projects (Spotlight Card Deck) ── */}
-          <section id="projects" className="py-14">
-            <div className="mb-8 flex items-baseline justify-between">
+          {/* ── 02 — Projects (Spotlight Card Deck & Complete Showcase) ── */}
+          <section id="projects" className="scroll-mt-16 py-14">
+            <div className="mb-8 flex items-baseline justify-between gap-4">
               <h2 className="font-pixel text-sm text-gray-400">02 — projects</h2>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                featured deck →
-              </span>
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateToProjectsSection('gallery')
+                }}
+                aria-label="Navigate to complete projects showcase"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
+              >
+                <span>featured deck</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block animate-arrow-nudge transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
             </div>
 
-            <ProjectDeck />
+            <ProjectDeck onNavigateToProjects={() => navigateToProjectsSection('gallery')} />
+
+            {/* Complete Projects Gallery Showcase */}
+            <div
+              ref={galleryRef}
+              id="projects-showcase"
+              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
+            >
+              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="font-pixel text-base text-black dark:text-white">
+                    All Projects Showcase
+                  </h3>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    Click any project screenshot to inspect in full resolution, or view full project details.
+                  </p>
+                </div>
+                <span className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+                  {allProjects.length} projects
+                </span>
+              </div>
+
+              <ProjectsGallery projects={allProjects} columns={2} />
+            </div>
           </section>
 
           {/* ── 03 — Experience ── */}
@@ -351,16 +447,30 @@ export function DashboardLayout() {
               ))}
             </div>
 
-            {/* Stack Tags */}
+            {/* Homepage Stack Preview */}
             <div className="mt-7">
-              <div className="mb-4 flex items-baseline justify-between">
+              <div className="mb-4 flex items-baseline justify-between gap-4">
                 <h3 className="font-mono text-[11px] uppercase tracking-wider text-gray-400">Stack</h3>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                  core tools
-                </span>
+                <a
+                  href="#stack"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateToStackSection()
+                  }}
+                  aria-label="Navigate to complete technical stack"
+                  className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer"
+                >
+                  <span>core tools</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </a>
               </div>
               <div className="flex flex-wrap gap-2">
-                {stackSkills.map((skill) => (
+                {corePreviewSkills.map((skill) => (
                   <span
                     key={skill}
                     className="rounded-md border border-gray-200 bg-white px-2.5 py-1 font-mono text-[12px] text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
@@ -368,24 +478,57 @@ export function DashboardLayout() {
                     {skill}
                   </span>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => setIsAskOpen(true)}
-                  className="rounded-md border border-dashed border-gray-300 px-2.5 py-1 font-mono text-[12px] text-gray-500 hover:border-gray-500 hover:text-black dark:border-white/20 dark:hover:border-white dark:hover:text-white cursor-pointer"
+                <a
+                  href="#stack"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigateToStackSection()
+                  }}
+                  aria-label="View complete technical stack categories"
+                  className="group inline-flex items-center gap-1 rounded-md border border-dashed border-gray-300 px-2.5 py-1 font-mono text-[12px] text-gray-500 transition-all hover:border-black hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:border-white/20 dark:hover:border-white dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
                 >
-                  + more
-                </button>
+                  <span>+ more</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </a>
               </div>
+            </div>
+
+            {/* Dedicated Technical Stack Section (#stack) */}
+            <div
+              ref={stackRef}
+              id="stack"
+              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
+            >
+              <TechnicalStackShowcase categories={allSkillCategories} />
             </div>
           </section>
 
           {/* ── 04 — Certifications ── */}
-          <section id="certifications" className="py-14">
-            <div className="mb-8 flex items-baseline justify-between">
+          <section id="certifications" className="scroll-mt-16 py-14">
+            <div className="mb-8 flex items-baseline justify-between gap-4">
               <h2 className="font-pixel text-sm text-gray-400">04 — certifications</h2>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-gray-500">
-                all certifications →
-              </span>
+              <a
+                href="#certificates"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigateToCertificatesSection()
+                }}
+                aria-label="Navigate to complete certifications gallery"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1 -mr-2.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 transition-all duration-200 hover:border-gray-200 hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:text-gray-400 dark:hover:border-white/15 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
+              >
+                <span>all certifications</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block animate-arrow-nudge transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -430,6 +573,15 @@ export function DashboardLayout() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Complete Certifications Section (#certificates) */}
+            <div
+              ref={certificatesRef}
+              id="certificates"
+              className="mt-12 scroll-mt-20 border-t border-gray-200 pt-10 dark:border-white/10"
+            >
+              <CertificationsGallery certifications={certifications} />
             </div>
           </section>
 

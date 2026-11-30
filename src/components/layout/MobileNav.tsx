@@ -58,6 +58,9 @@ export function MobileNav({
   const scrollTo = (id: string) => {
     setIsOpen(false)
     soundManager.play('click')
+    if (window.location.hash !== `#${id}`) {
+      window.history.pushState(null, '', `#${id}`)
+    }
     const el = document.getElementById(id)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })
@@ -206,10 +209,20 @@ export function MobileNav({
                 Experience
               </a>
               <a
-                href="#certifications"
+                href="#stack"
                 onClick={(e) => {
                   e.preventDefault()
-                  scrollTo('certifications')
+                  scrollTo('stack')
+                }}
+                className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+              >
+                Stack
+              </a>
+              <a
+                href="#certificates"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollTo('certificates')
                 }}
                 className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
               >

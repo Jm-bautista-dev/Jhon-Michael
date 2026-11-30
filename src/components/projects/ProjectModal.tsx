@@ -79,20 +79,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate="visible"
             exit="exit"
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#111111] dark:shadow-none md:max-w-4xl md:rounded-3xl"
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-black shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#111114] dark:text-white dark:shadow-none md:max-w-4xl md:rounded-3xl"
             style={{
               boxShadow:
                 '0 0 0 1px rgba(255,255,255,0.06), 0 25px 60px -12px rgba(0,0,0,0.35)',
             }}
           >
             <div className="relative shrink-0">
-              <ProjectMediaCarousel images={project.images} alt={project.name} autoPlay={!project.url} />
+              <ProjectMediaCarousel
+                images={project.images}
+                alt={project.name}
+                category={`${project.category} · ${project.year}`}
+                autoPlay={!project.url}
+              />
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="absolute right-4 top-4 z-20 rounded-full border border-white/25 bg-black/40 p-2 text-white backdrop-blur transition-colors hover:bg-black/60"
+                className="absolute right-4 top-4 z-20 rounded-full border border-white/25 bg-black/40 p-2 text-white backdrop-blur transition-colors hover:bg-black/60 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -147,7 +152,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-2 font-mono text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-black"
                     >
                       Visit live site
                       <ArrowUpRight className="h-4 w-4" />
@@ -158,7 +163,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.videoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 shadow-sm shadow-accent/20"
+                      className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-2 font-mono text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-black"
                     >
                       View live site
                       <ArrowUpRight className="h-4 w-4" />
@@ -169,7 +174,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted"
+                      className="inline-flex items-center gap-2 rounded-xl border border-gray-300 px-4 py-2 font-mono text-xs font-medium text-gray-800 transition-colors hover:border-black dark:border-white/20 dark:text-gray-200 dark:hover:border-white"
                     >
                       <Code2 className="h-4 w-4" />
                       View repository

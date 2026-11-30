@@ -5,10 +5,13 @@ import {
   Calendar,
   Download,
   ExternalLink,
+  Hash,
+  Layers,
+  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import type { Certification } from '../../types'
 import { easeOut } from '../../lib/motion'
@@ -16,6 +19,7 @@ import { modalVariants, overlayVariants } from '../../lib/modal'
 import { useScrollLock } from '../../hooks/useScrollLock'
 import { UrlTag } from '../ui/UrlTag'
 import { CertificatePreview } from './CertificatePreview'
+import { soundManager } from '../../lib/sounds'
 
 interface CertificationModalProps {
   certification: Certification | null
@@ -34,10 +38,29 @@ const panelVariants = {
 export function CertificationModal({ certification, onClose }: CertificationModalProps) {
   const isOpen = certification !== null
   useScrollLock(isOpen)
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (certification) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null
+      const timer = setTimeout(() => {
+        closeBtnRef.current?.focus()
+      }, 50)
+      return () => clearTimeout(timer)
+    } else if (previousFocusRef.current) {
+      previousFocusRef.current.focus()
+      previousFocusRef.current = null
+    }
+  }, [certification])
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        soundManager.play('click')
+        onClose()
+      }
     },
     [onClose],
   )
@@ -49,10 +72,13 @@ export function CertificationModal({ certification, onClose }: CertificationModa
   }, [isOpen, handleKeyDown])
 
   const handleDownload = () => {
-    if (!certification?.pdf) return
+    const fileUrl = certification?.pdf ?? certification?.image
+    if (!fileUrl || !certification) return
+    soundManager.play('click')
+    const ext = certification.pdf ? 'pdf' : 'svg'
     const link = document.createElement('a')
-    link.href = certification.pdf
-    link.download = `${certification.title.replace(/\s+/g, '-').toLowerCase()}.pdf`
+    link.href = fileUrl
+    link.download = `${certification.title.replace(/\s+/g, '-').toLowerCase()}.${ext}`
     link.target = '_blank'
     link.rel = 'noreferrer'
     link.click()
@@ -71,12 +97,15 @@ export function CertificationModal({ certification, onClose }: CertificationModa
           <motion.button
             type="button"
             aria-label="Close certificate viewer"
-            className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            className="absolute inset-0 bg-black/70 backdrop-blur-md"
             variants={overlayVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            onClick={onClose}
+            onClick={() => {
+              soundManager.play('click')
+              onClose()
+            }}
           />
 
           <motion.div
@@ -85,41 +114,64 @@ export function CertificationModal({ certification, onClose }: CertificationModa
             animate="visible"
             exit="exit"
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#111111] dark:shadow-none md:rounded-3xl"
+            className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white text-black shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#111114] dark:text-white dark:shadow-none md:rounded-3xl"
             style={{
               boxShadow:
-                '0 0 0 1px rgba(255,255,255,0.08), 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 80px -20px var(--color-accent-glow)',
+                '0 0 0 1px rgba(255,255,255,0.08), 0 25px 50px -12px rgba(0,0,0,0.45)',
             }}
           >
-            <header className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-border/80 px-4 py-4 sm:px-6">
+            <header className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-gray-200 px-4 py-4 dark:border-white/10 sm:px-6">
               <div className="min-w-0 flex-1 pr-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   {certification.category}
                 </p>
                 <h2
                   id="cert-modal-title"
-                  className="mt-1 text-lg font-bold leading-snug text-foreground sm:text-xl"
+                  className="mt-1 font-pixel text-base leading-snug text-black dark:text-white sm:text-xl"
                 >
                   {certification.title}
                 </h2>
-                <p className="mt-0.5 text-sm text-muted">
-                  {certification.issuer} · Completed {certification.date}
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                  Issued by <span className="font-medium text-black dark:text-white">{certification.issuer}</span>
+                  {certification.platform && (
+                    <span> · Platform: {certification.platform}</span>
+                  )}
+                  {' '}· Completed {certification.date}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
+                {certification.verifyUrl && (
+                  <a
+                    href={certification.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => soundManager.play('click')}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-black px-3 py-2 font-mono text-xs font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+                  >
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>Verify Certificate</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {(certification.pdf || certification.image) && (
+                  <button
+                    type="button"
+                    onClick={handleDownload}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 py-2 font-mono text-xs font-medium text-black transition-colors hover:border-black dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white cursor-pointer"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span className="hidden sm:inline">Download</span>
+                  </button>
+                )}
                 <button
+                  ref={closeBtnRef}
                   type="button"
-                  onClick={handleDownload}
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-accent-soft hover:text-accent"
-                >
-                  <Download className="h-4 w-4" />
-                  <span className="hidden sm:inline">Download PDF</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close"
-                  className="rounded-xl border border-border bg-surface p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+                  onClick={() => {
+                    soundManager.play('click')
+                    onClose()
+                  }}
+                  aria-label="Close certificate preview"
+                  className="rounded-xl border border-gray-300 bg-white p-2 text-gray-600 transition-colors hover:border-black hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:border-white/15 dark:bg-white/5 dark:text-gray-300 dark:hover:border-white dark:hover:text-white dark:focus-visible:ring-white cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -132,45 +184,71 @@ export function CertificationModal({ certification, onClose }: CertificationModa
                 variants={panelVariants}
                 initial="hidden"
                 animate="visible"
-                className="order-1 flex w-full shrink-0 flex-col gap-5 overflow-y-auto border-b border-border/80 p-4 sm:p-6 lg:order-0 lg:w-75 lg:max-h-full lg:border-b-0 lg:border-r xl:w-85"
+                className="order-2 flex w-full shrink-0 flex-col gap-5 overflow-y-auto border-t border-gray-200 p-4 dark:border-white/10 sm:p-6 lg:order-1 lg:w-80 lg:max-h-full lg:border-t-0 lg:border-r xl:w-88"
               >
                 <div className="space-y-5">
-                  <div className="rounded-xl border border-border bg-accent-soft/50 p-4">
-                    <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                    <p className="mb-2 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                       <Award className="h-3.5 w-3.5" />
-                      About this certificate
+                      Credential Overview
                     </p>
-                    <p className="text-sm leading-relaxed text-foreground">
+                    <p className="text-xs leading-relaxed text-gray-700 dark:text-gray-300">
                       {certification.summary}
                     </p>
                   </div>
 
                   <div>
-                    <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                    <p className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-400">
                       <BookOpen className="h-3.5 w-3.5" />
-                      Issuing organization
+                      Issuing Organization
                     </p>
-                    <p className="text-sm font-medium text-foreground">{certification.issuer}</p>
+                    <p className="text-xs font-medium text-black dark:text-white">
+                      {certification.issuer}
+                    </p>
                   </div>
 
+                  {certification.platform && (
+                    <div>
+                      <p className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-400">
+                        <Layers className="h-3.5 w-3.5" />
+                        Learning Platform
+                      </p>
+                      <p className="text-xs text-gray-700 dark:text-gray-300">
+                        {certification.platform}
+                      </p>
+                    </div>
+                  )}
+
                   <div>
-                    <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                    <p className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-400">
                       <Calendar className="h-3.5 w-3.5" />
-                      Year completed
+                      Completion Date
                     </p>
-                    <p className="text-sm text-foreground">{certification.year}</p>
+                    <p className="text-xs text-gray-700 dark:text-gray-300">
+                      {certification.date}
+                    </p>
                   </div>
 
+                  {certification.credentialId && (
+                    <div>
+                      <p className="mb-1.5 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-400">
+                        <Hash className="h-3.5 w-3.5" />
+                        Credential ID
+                      </p>
+                      <UrlTag url={certification.credentialId} href={certification.verifyUrl} />
+                    </div>
+                  )}
+
                   <div>
-                    <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                    <p className="mb-2 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-400">
                       <Sparkles className="h-3.5 w-3.5" />
-                      Skills & topics covered
+                      Skills &amp; Topics Covered
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {certification.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-medium text-foreground"
+                          className="rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 font-mono text-[10.5px] text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
                         >
                           {skill}
                         </span>
@@ -178,24 +256,32 @@ export function CertificationModal({ certification, onClose }: CertificationModa
                     </div>
                   </div>
 
-                  {certification.credentialId && (
-                    <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
-                        Credential ID
-                      </p>
-                      <UrlTag url={certification.credentialId} />
-                    </div>
-                  )}
+                  <div className="space-y-2 pt-2">
+                    {certification.verifyUrl && (
+                      <a
+                        href={certification.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-black px-3 py-2.5 font-mono text-xs font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+                      >
+                        <ShieldCheck className="h-4 w-4" />
+                        <span>Verify Official Credential</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
 
-                  <a
-                    href={certification.pdf}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-muted"
-                  >
-                    Open full PDF in new tab
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                    {(certification.pdf || certification.image) && (
+                      <a
+                        href={certification.pdf ?? certification.image}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 py-2.5 font-mono text-xs font-medium text-black transition-colors hover:border-black dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
+                      >
+                        <span>Open full document in new tab</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.aside>
 
@@ -204,7 +290,7 @@ export function CertificationModal({ certification, onClose }: CertificationModa
                 variants={panelVariants}
                 initial="hidden"
                 animate="visible"
-                className="order-2 min-h-0 flex-1 overflow-auto p-4 sm:p-6 lg:order-0"
+                className="order-1 min-h-0 flex-1 overflow-auto p-3 sm:p-6 lg:order-2"
               >
                 <CertificatePreview key={certification.id} certification={certification} />
               </motion.div>

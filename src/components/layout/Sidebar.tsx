@@ -56,6 +56,9 @@ export function Sidebar({
 
   const scrollTo = (id: string) => {
     soundManager.play('click')
+    if (window.location.hash !== `#${id}`) {
+      window.history.pushState(null, '', `#${id}`)
+    }
     const el = document.getElementById(id)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })
@@ -193,20 +196,20 @@ export function Sidebar({
             Experience
           </a>
           <a
-            href="#experience"
+            href="#stack"
             onClick={(e) => {
               e.preventDefault()
-              scrollTo('experience')
+              scrollTo('stack')
             }}
             className="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors"
           >
             Stack
           </a>
           <a
-            href="#certifications"
+            href="#certificates"
             onClick={(e) => {
               e.preventDefault()
-              scrollTo('certifications')
+              scrollTo('certificates')
             }}
             className="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors"
           >

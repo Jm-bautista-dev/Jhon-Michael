@@ -40,62 +40,240 @@ export const profile: Profile = {
   calendlyUrl: 'https://calendly.com/jmbautistaa0428/30min',
 }
 
-export const skillCategories: SkillCategory[] = [
-  {
-    name: 'Frontend',
-    skills: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Tailwind CSS', 'Framer Motion', 'CSS', 'Bootstrap'],
-  },
-  {
-    name: 'Backend',
-    skills: ['Node.js', 'Python', 'PHP', 'Laravel', 'MySQL', 'MongoDB', 'Flask'],
-  },
-  {
-    name: 'Cybersecurity',
-    skills: [
-      'Network Security',
-      'Web Security',
-      'Penetration Testing',
-      'Ethical Hacking',
-      'Vulnerability Assessment',
-      'Linux Security',
-      'Firewalls',
-      'SIEM Basics',
-      'Cryptography Basics'
-    ],
-  },
-  {
-    name: 'Analytics',
-    skills: ['Business Analytics', 'Data Visualization', 'SQL / MySQL Queries', 'Chart.js', 'Sales Forecasting', 'Reporting Tools'],
-  }
-]
-
 export const allSkillCategories: SkillCategory[] = [
   {
-    name: 'Frontend',
-    skills: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Tailwind CSS', 'HTML & CSS', 'Framer Motion', 'CSS', 'Bootstrap'],
-  },
-  {
-    name: 'Backend',
-    skills: ['Node.js', 'Python', 'PHP', 'Laravel', 'MySQL', 'MongoDB', 'Flask', 'PostgreSQL', 'REST APIs'],
-  },
-  {
-    name: 'Cybersecurity',
+    id: 'languages-fundamentals',
+    name: 'Programming Languages and Web Fundamentals',
+    shortName: 'Languages & Web',
+    icon: 'code',
+    description:
+      'Core programming languages, query languages, and web standards used to build structured, reliable applications.',
     skills: [
-      'Network Security',
-      'Web Security',
-      'Penetration Testing',
-      'Ethical Hacking',
-      'Vulnerability Assessment',
-      'Linux Security',
-      'Firewalls',
-      'SIEM Basics',
-      'Cryptography Basics'
+      'JavaScript',
+      'TypeScript',
+      'PHP',
+      'Dart',
+      'SQL',
+      'HTML5',
+      'CSS3',
+    ],
+    featuredSkills: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'Dart'],
+  },
+  {
+    id: 'frontend-development',
+    name: 'Frontend Development',
+    shortName: 'Frontend',
+    icon: 'layout',
+    description:
+      'Building responsive, accessible, and component-driven user interfaces with modern web frameworks and styling workflows.',
+    skills: [
+      'React.js',
+      'Responsive Web Development',
+      'Component-Based Development',
+      'UI Implementation',
+      'Modern JavaScript',
+      'TypeScript Integration',
+      'User Interface Development',
+      'Tailwind CSS',
+      'Next.js',
+      'Framer Motion',
+    ],
+    featuredSkills: ['React.js', 'Tailwind CSS', 'Next.js', 'Responsive Web Development'],
+  },
+  {
+    id: 'backend-development',
+    name: 'Backend Development and Frameworks',
+    shortName: 'Backend',
+    icon: 'server',
+    description:
+      'Designing server-side application logic, MVC and API architectures, and secure user authentication workflows.',
+    skills: [
+      'Node.js',
+      'Express.js',
+      'Laravel',
+      'PHP Backend Development',
+      'REST API Development',
+      'API Integration',
+      'Server-Side Application Logic',
+      'Authentication and Authorization',
+    ],
+    featuredSkills: ['Laravel', 'Node.js', 'Express.js', 'REST API Development'],
+  },
+  {
+    id: 'mobile-development',
+    name: 'Mobile Application Development',
+    shortName: 'Mobile',
+    icon: 'smartphone',
+    description:
+      'Developing cross-platform mobile experiences with reactive UI components, cloud backend services, and state management.',
+    skills: [
+      'Flutter',
+      'Dart',
+      'Cross-Platform Mobile Development',
+      'Firebase Integration',
+      'Mobile UI Development',
+      'Application State Management',
+    ],
+    featuredSkills: ['Flutter', 'Dart', 'Cross-Platform Mobile Development'],
+  },
+  {
+    id: 'database-orm',
+    name: 'Database Management and ORM',
+    shortName: 'Database & ORM',
+    icon: 'database',
+    description:
+      'Structuring relational and NoSQL data models, optimizing queries, and maintaining data integrity across systems.',
+    skills: [
+      'MySQL',
+      'Firebase Firestore',
+      'Firebase',
+      'Prisma ORM',
+      'Database Design',
+      'Database Relationships',
+      'SQL Queries',
+      'Data Management',
+    ],
+    featuredSkills: ['MySQL', 'Prisma ORM', 'Firebase Firestore', 'Database Design'],
+  },
+  {
+    id: 'business-analytics',
+    name: 'Business Analytics and Data Analysis',
+    shortName: 'Business Analytics',
+    icon: 'chart',
+    description:
+      'Academic specialization in Business Analytics—transforming operational, sales, and inventory data into actionable insights and forecasts.',
+    highlightNote: 'BS Information Technology — Major in Business Analytics (Laguna University)',
+    skills: [
+      'Business Analytics',
+      'Data Analysis',
+      'Descriptive Analytics',
+      'Predictive Analytics',
+      'Prescriptive Analytics',
+      'Business Intelligence',
+      'Dashboard Development',
+      'Sales Analytics',
+      'Inventory Analytics',
+      'Data Interpretation',
+      'Reporting and Visualization',
+      'Business Process Analysis',
+      'Demand Forecasting',
+    ],
+    featuredSkills: [
+      'Business Analytics',
+      'Dashboard Development',
+      'Sales Analytics',
+      'Demand Forecasting',
     ],
   },
   {
-    name: 'Analytics',
-    skills: ['Business Analytics', 'Data Visualization', 'SQL / MySQL Queries', 'Chart.js', 'Sales Forecasting', 'Reporting Tools'],
-  }
+    id: 'cybersecurity',
+    name: 'Cybersecurity and Information Security',
+    shortName: 'Cybersecurity',
+    icon: 'shield',
+    description:
+      'Applying foundational security practices, access control, and secure development principles to protect web applications and data.',
+    highlightNote: '2nd Place Winner — Cybersecurity CCSLYMPICS 2026',
+    skills: [
+      'Cybersecurity Fundamentals',
+      'Information Security',
+      'Authentication and Authorization',
+      'Access Control',
+      'Database Security',
+      'API Security Fundamentals',
+      'Secure Application Development',
+      'Web Application Security Fundamentals',
+      'Security Awareness',
+    ],
+    featuredSkills: [
+      'Cybersecurity Fundamentals',
+      'Secure Application Development',
+      'Authentication and Authorization',
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    name: 'Cloud Services and Deployment',
+    shortName: 'Cloud & Deployment',
+    icon: 'cloud',
+    description:
+      'Configuring production environments, hosting full-stack web apps and APIs, and working with foundational cloud infrastructure.',
+    skills: [
+      'Amazon Web Services (AWS) Fundamentals',
+      'Firebase',
+      'Firebase Authentication',
+      'Firebase Hosting',
+      'Render',
+      'GitHub Pages',
+      'Cloud-Based Application Deployment',
+      'Production Environment Configuration',
+      'API Hosting and Deployment',
+    ],
+    featuredSkills: [
+      'Amazon Web Services (AWS) Fundamentals',
+      'Firebase',
+      'Render',
+      'GitHub Pages',
+    ],
+  },
+  {
+    id: 'dev-tools-platforms',
+    name: 'Development Tools and Platforms',
+    shortName: 'Tools & Platforms',
+    icon: 'wrench',
+    description:
+      'Daily development environment, version control, CLI utilities, and platform consoles used to build, test, and ship software.',
+    skills: [
+      'Visual Studio Code',
+      'Git',
+      'GitHub',
+      'FlutterFire CLI',
+      'Prisma CLI',
+      'Render Dashboard',
+      'Firebase Console',
+      'Google Play Console',
+      'Browser Developer Tools',
+    ],
+    featuredSkills: ['Visual Studio Code', 'Git', 'GitHub'],
+  },
+  {
+    id: 'api-payment-integrations',
+    name: 'API, Payment and Third-Party Integrations',
+    shortName: 'APIs & Integrations',
+    icon: 'plug',
+    description:
+      'Connecting frontend interfaces with backend services, payment gateways, webhook pipelines, and external third-party APIs.',
+    skills: [
+      'REST APIs',
+      'PayMongo API Integration',
+      'Payment Webhooks',
+      'Firebase Authentication',
+      'Third-Party API Integration',
+      'Backend-to-Frontend Integration',
+      'JSON Data Handling',
+    ],
+    featuredSkills: ['REST APIs', 'PayMongo API Integration', 'Payment Webhooks'],
+  },
+]
+
+export const skillCategories: SkillCategory[] = allSkillCategories
+
+export const corePreviewSkills: string[] = [
+  'TypeScript',
+  'JavaScript',
+  'React.js',
+  'PHP',
+  'Laravel',
+  'Node.js',
+  'Express.js',
+  'Flutter',
+  'Dart',
+  'MySQL',
+  'Prisma ORM',
+  'Firebase',
+  'Tailwind CSS',
+  'REST APIs',
+  'Business Analytics',
+  'Cybersecurity Fundamentals',
 ]
 
 export const recommendations: Recommendation[] = [

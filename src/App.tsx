@@ -11,9 +11,13 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<DashboardLayout />} />
-        <Route path="/projects" element={<AllProjectsPage />} />
+        <Route path="/projects" element={<DashboardLayout />} />
+        <Route path="/stack" element={<DashboardLayout />} />
+        <Route path="/certificates" element={<DashboardLayout />} />
+        <Route path="/certifications" element={<DashboardLayout />} />
+        <Route path="/all-projects" element={<AllProjectsPage />} />
         <Route path="/tech-stack" element={<AllTechStackPage />} />
-        <Route path="/certifications" element={<AllCertificationsPage />} />
+        <Route path="/all-certifications" element={<AllCertificationsPage />} />
       </Routes>
     </HashRouter>
   )

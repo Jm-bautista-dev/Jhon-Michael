@@ -15,9 +15,20 @@ export interface Profile {
   calendlyUrl: string
 }
 
-export interface SkillCategory {
+export interface SkillItem {
   name: string
+  featured?: boolean
+}
+
+export interface SkillCategory {
+  id?: string
+  name: string
+  shortName?: string
+  description?: string
+  icon?: string
+  highlightNote?: string
   skills: string[]
+  featuredSkills?: string[]
 }
 
 export type ProjectStatus = 'completed' | 'in-progress' | 'archived'
@@ -58,15 +69,18 @@ export interface Certification {
   id: string
   title: string
   issuer: string
+  platform?: string
   year: string
   date: string
   category: string
   summary: string
   skills: string[]
   credentialId?: string
+  verifyUrl?: string
+  issuerBadge?: 'aws' | 'ibm' | 'rutgers' | 'lu'
   /** PDF filename in public/certificates/ or full path e.g. /certificates/file.pdf */
-  pdf: string
-  /** Optional PNG/JPG preview; falls back to inline PDF viewer */
+  pdf?: string
+  /** Optional PNG/JPG/SVG preview; falls back to inline PDF viewer */
   image?: string
 }
 

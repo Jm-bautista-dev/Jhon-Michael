@@ -27,7 +27,6 @@ const rawProjects: Project[] = [
       '/projects/Inventory.jpg', // Database Records
       '/projects/forecast.jpg', // Database Records
       '/projects/sales.jpg', // Database Records
-      '/projects/sales.jpg', // Database Records
       '/projects/riders.jpg', // Database Records
       '/projects/delivery.jpg', // Database Records
     ],
@@ -192,7 +191,7 @@ const rawProjects: Project[] = [
   },
 
   {
-    id: '5',
+    id: '7',
     name: 'Jhon Michael Bautista - Portfolio V2',
     description: 'A practice portfolio website built to improve frontend development skills using React, TypeScript, Tailwind CSS, and Framer Motion.',
     longDescription:
