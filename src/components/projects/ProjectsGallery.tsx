@@ -79,7 +79,11 @@ export function ProjectsGallery({ projects, columns = 2 }: ProjectsGalleryProps)
                     onLoad={() =>
                       setLoadedThumbnails((prev) => ({ ...prev, [project.id]: true }))
                     }
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-105"
+                    className={
+                      primaryImage.includes('lambac-icon')
+                        ? 'h-full w-full bg-white object-contain p-4 transition-transform duration-500 ease-out group-hover/img:scale-105'
+                        : 'h-full w-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-105'
+                    }
                   />
 
                   {/* Subtle gradient overlay */}

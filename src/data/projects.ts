@@ -98,6 +98,7 @@ const rawProjects: Project[] = [
     tagline:
       'An integrated coffee shop mobile ordering and customer communication system featuring product browsing, pickup ordering, payment integration, and business management capabilities.',
     images: [
+      '/projects/lambac-icon.jpg',
       '/projects/lambac-home-light.jpg',
       '/projects/lambac-catalog-dark.jpg',
       '/projects/lambac-catalog-light.jpg',

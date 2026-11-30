@@ -37,7 +37,7 @@ const DECK_PROJECTS: DeckProject[] = [
     title: 'Lambac Coffee Roastery',
     badge: '#1 Mobile Ordering System',
     tags: ['Flutter', 'PayMongo'],
-    icon: '/projects/lambac-home-light.jpg',
+    icon: '/projects/lambac-icon.jpg',
     description:
       'An integrated coffee shop mobile ordering and customer communication system featuring product browsing, pickup ordering, payment integration, and business management capabilities.',
     liveUrl: 'https://lambac-coffee-roastery.web.app',
