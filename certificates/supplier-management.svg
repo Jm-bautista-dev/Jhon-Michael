@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" fill="none">
+  <rect width="960" height="680" fill="#f8fafc"/>
+  <rect x="24" y="24" width="912" height="632" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  <rect x="34" y="34" width="892" height="612" rx="4" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Coursera Right Ribbon -->
+  <path d="M680 24H850V395L765 465L680 395V24Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="765" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="3" fill="#1e293b">COURSE</text>
+  <text x="765" y="134" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="3" fill="#1e293b">CERTIFICATE</text>
+
+  <!-- Coursera Seal -->
+  <circle cx="765" cy="310" r="72" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="765" cy="310" r="64" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="765" cy="310" r="46" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="765" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#0f172a">coursera</text>
+  <text x="765" y="256" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.5" fill="#475569">EDUCATION FOR EVERYONE</text>
+  <text x="765" y="372" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="1.5" fill="#475569">COURSE CERTIFICATE</text>
+
+  <!-- Rutgers Header -->
+  <g transform="translate(88, 86)">
+    <rect width="52" height="52" rx="8" fill="#cc0033"/>
+    <text x="26" y="37" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#ffffff">R</text>
+    <text x="68" y="24" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="1.5" fill="#cc0033">RUTGERS</text>
+    <text x="68" y="44" font-family="system-ui, sans-serif" font-size="12" font-weight="500" letter-spacing="0.5" fill="#475569">THE STATE UNIVERSITY OF NEW JERSEY</text>
+  </g>
+
+  <!-- Completion Metadata & Recipient -->
+  <text x="88" y="212" font-family="Georgia, serif" font-size="13" fill="#64748b">Jul 12, 2026</text>
+  <text x="88" y="264" font-family="Georgia, serif" font-size="36" font-weight="600" fill="#0f172a">Jhon Michael Bautista</text>
+  <text x="88" y="298" font-family="Georgia, serif" font-size="14" fill="#64748b">has successfully completed</text>
+
+  <!-- Course Title -->
+  <text x="88" y="342" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#0f172a">Supplier Management</text>
+  <text x="88" y="374" font-family="Georgia, serif" font-size="13" fill="#475569">an online non-credit course authorized by Rutgers the State University of New Jersey</text>
+  <text x="88" y="394" font-family="Georgia, serif" font-size="13" fill="#475569">and offered through Coursera</text>
+
+  <!-- Signature Line -->
+  <line x1="88" y1="525" x2="360" y2="525" stroke="#334155" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="88" y="546" font-family="Georgia, serif" font-size="12" font-weight="600" fill="#334155">Rudolf Leuschner, Ph.D.</text>
+  <text x="88" y="564" font-family="Georgia, serif" font-size="11" fill="#64748b">Associate Professor, Department of Supply Chain Management</text>
+  <text x="88" y="580" font-family="Georgia, serif" font-size="11" fill="#64748b">Rutgers Business School</text>
+
+  <!-- Verification Block -->
+  <text x="880" y="572" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Verify at:</text>
+  <text x="880" y="590" text-anchor="end" font-family="monospace" font-size="12" font-weight="600" fill="#1d4ed8" text-decoration="underline">https://coursera.org/verify/BWPW70FKJ45J</text>
+  <text x="880" y="610" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Coursera has confirmed the identity of this individual and their participation in the course.</text>
+</svg>
