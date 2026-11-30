@@ -189,7 +189,7 @@ export function CertificationModal({ certification, onClose }: CertificationModa
                 className="order-2 flex w-full shrink-0 flex-col gap-5 overflow-y-auto border-t border-gray-200 p-4 dark:border-white/10 sm:p-6 lg:order-1 lg:w-80 lg:max-h-full lg:border-t-0 lg:border-r xl:w-88"
               >
                 <div className="space-y-5">
-                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/3">
                     <p className="mb-2 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                       <Award className="h-3.5 w-3.5" />
                       Credential Overview

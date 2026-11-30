@@ -158,7 +158,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
 
                 {project.problemStatement && (
-                  <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                  <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/3">
                     <h3 className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                       Problem &amp; Business Need Addressed
                     </h3>
@@ -169,7 +169,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
 
                 {project.objectives && project.objectives.length > 0 && (
-                  <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                  <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/3">
                     <h3 className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                       Project Objectives
                     </h3>
@@ -224,8 +224,57 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </motion.div>
 
+              {((project.teacherFeatures && project.teacherFeatures.length > 0) ||
+                (project.studentFeatures && project.studentFeatures.length > 0)) && (
+                <motion.div
+                  custom={1}
+                  variants={contentVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="grid gap-6 border-b border-border px-5 py-6 sm:px-8 md:grid-cols-2"
+                >
+                  {project.teacherFeatures && project.teacherFeatures.length > 0 && (
+                    <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/3">
+                      <h3 className="mb-3 font-mono text-[10.5px] font-bold uppercase tracking-wider text-black dark:text-white">
+                        Teacher-Side Functionality
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {project.teacherFeatures.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-gray-700 dark:text-gray-300 sm:text-sm"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {project.studentFeatures && project.studentFeatures.length > 0 && (
+                    <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-4 dark:border-white/10 dark:bg-white/3">
+                      <h3 className="mb-3 font-mono text-[10.5px] font-bold uppercase tracking-wider text-black dark:text-white">
+                        Student-Side Functionality
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {project.studentFeatures.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-gray-700 dark:text-gray-300 sm:text-sm"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
               <motion.div
-                custom={1}
+                custom={2}
                 variants={contentVariants}
                 initial="hidden"
                 animate="visible"

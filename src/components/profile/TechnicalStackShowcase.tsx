@@ -281,7 +281,7 @@ export function TechnicalStackShowcase({ categories, hideHeader = false }: Techn
 
                   {/* Highlight Note (Academic Specialization or Competition Achievement) */}
                   {cat.highlightNote && (
-                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-gray-200/90 bg-gray-50/90 px-3 py-2 font-mono text-[11px] text-gray-700 dark:border-white/15 dark:bg-white/[0.04] dark:text-gray-200">
+                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-gray-200/90 bg-gray-50/90 px-3 py-2 font-mono text-[11px] text-gray-700 dark:border-white/15 dark:bg-white/4 dark:text-gray-200">
                       {isAnalyticsCategory ? (
                         <GraduationCap className="h-3.5 w-3.5 shrink-0 text-black dark:text-white" />
                       ) : isSecurityCategory ? (
@@ -308,7 +308,7 @@ export function TechnicalStackShowcase({ categories, hideHeader = false }: Techn
                             'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors',
                             isFeatured
                               ? 'border-gray-900/80 bg-gray-900 text-white dark:border-white/80 dark:bg-white dark:text-black font-medium'
-                              : 'border-gray-200 bg-gray-50/80 text-gray-700 hover:border-gray-400 hover:text-black dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 dark:hover:border-white/30 dark:hover:text-white',
+                              : 'border-gray-200 bg-gray-50/80 text-gray-700 hover:border-gray-400 hover:text-black dark:border-white/10 dark:bg-white/4 dark:text-gray-300 dark:hover:border-white/30 dark:hover:text-white',
                           )}
                         >
                           {langCode ? (

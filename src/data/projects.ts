@@ -165,6 +165,77 @@ const rawProjects: Project[] = [
     ],
   },
   {
+    id: 'quizflow',
+    name: 'QuizFlow',
+    fullName: 'QuizFlow — Educational Quiz & Assessment Management Platform',
+    description:
+      'QuizFlow is an educational quiz-making and assessment platform designed to support teachers and students through a digital learning environment. The platform provides an organized way for teachers to create and manage quizzes while allowing students to access and participate in assessments through the application.',
+    longDescription:
+      'QuizFlow is an educational quiz-making and assessment platform designed to support teachers and students through a digital learning environment. Built with Flutter, Dart, Provider state management, Firebase Authentication, and Cloud Firestore with Role-Based Access Control (RBAC), the platform provides an organized way for teachers to create, configure, publish, and manage multiple-choice quizzes while monitoring student submissions and class performance analytics. Students can browse available quizzes, review instructions and time limits, complete timed assessments, and immediately review their score gauge and question-by-question answer breakdown.',
+    problemStatement:
+      'Teachers and students need an accessible, structured digital assessment environment that simplifies quiz preparation, enforces role-based access control between instructors and learners, automates timed quiz grading, and provides clear performance analytics without manual paper-based workflows.',
+    objectives: [
+      'Simplify quiz preparation, digital assessment management, and student participation through an accessible and user-friendly platform.',
+      'Provide teachers with an Instructor Overview dashboard and quiz builder supporting customizable time limits, passing score thresholds, multi-attempt rules, and immediate publishing.',
+      'Deliver an interactive student quiz-taking experience with live countdown timers, question navigation, automated scoring, and detailed answer breakdowns.',
+      'Enforce strict Role-Based Access Control (RBAC) and immutable assessment result records using Firebase Authentication and Cloud Firestore Security Rules.',
+    ],
+    teacherFeatures: [
+      'Teacher Dashboard (Instructor Overview) tracking total quizzes, published vs. draft counts, total submissions, and class average score',
+      'Quiz Creation and Management with configurable title, description, time limit (minutes), passing score percentage, multiple-attempt toggle, and immediate publishing',
+      'Interactive Question Editor Dialog for building multiple-choice questions (Choices A–D), assigning correct answers, and setting point values',
+      'Student Result Monitoring and Performance Analytics displaying average score, pass rate, high/low scores, class pass distribution, and filterable student attempts',
+    ],
+    studentFeatures: [
+      'Student Dashboard tracking personal learning progress (Quizzes Taken, Average Score, Passed count, and Completed submissions)',
+      'Available Quiz Browsing with search filtering, topic summaries, question counts, duration badges, and passing thresholds',
+      'Quiz Details & Instructions screen outlining rules, total points, time limit, and attempt policies before starting',
+      'Timed Online Quiz Taking interface with live countdown timer, question progress bar, multiple-choice selection, and question navigation',
+      'Instant Quiz Results and Assessment History with visual percentage gauge, time spent tracking, and question-by-question answer breakdown',
+    ],
+    contributions: [
+      'Designed and built dual-role Teacher and Student interfaces in Flutter and Dart with dark/light theme support',
+      'Implemented Role-Based Access Control (RBAC) route guards and Cloud Firestore security rules separating teacher authoring from student submissions',
+      'Developed the quiz creation workflow, multiple-choice question editor dialog, and publishing controls',
+      'Built the timed quiz-taking engine with auto-submit on timer expiration and instant score calculation',
+      'Created teacher performance analytics views and student question-by-question feedback breakdowns',
+    ],
+    displayUrl: 'Flutter & Firebase App',
+    tags: [
+      'Flutter',
+      'Dart',
+      'Firebase',
+      'Firebase Authentication',
+      'Cloud Firestore',
+      'Provider',
+      'Role-Based Access Control',
+    ],
+    status: 'completed',
+    category: 'Educational Technology / Web Application Development',
+    typeLabel: 'Educational Assessment Platform',
+    year: '2026',
+    tagline:
+      'Simplifying quiz preparation, digital assessment management, and student participation through an accessible learning platform.',
+    images: [
+      '/projects/quizflow-teacher-dashboard.jpg',
+      '/projects/quizflow-create-quiz.jpg',
+      '/projects/quizflow-add-question.jpg',
+      '/projects/quizflow-submissions-analytics.jpg',
+      '/projects/quizflow-student-dashboard.jpg',
+      '/projects/quizflow-quiz-details.jpg',
+      '/projects/quizflow-quiz-taking.jpg',
+      '/projects/quizflow-quiz-results.jpg',
+    ],
+    features: [
+      'Role-Based Access Control (Teacher & Student Dashboards)',
+      'Custom Quiz Builder with Time Limits & Passing Thresholds',
+      'Multiple-Choice Question Editor with Point Allocation',
+      'Timed Online Quiz Interface with Question Navigation',
+      'Automated Grading, Score Gauge & Question Breakdown',
+      'Teacher Performance Analytics & Student Submission Tracking',
+    ],
+  },
+  {
     id: '1',
     name: 'DANCRISM&S',
     description:

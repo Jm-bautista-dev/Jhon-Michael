@@ -53,6 +53,8 @@ export interface Project {
   longDescription: string
   problemStatement?: string
   objectives?: string[]
+  teacherFeatures?: string[]
+  studentFeatures?: string[]
   contributions?: string[]
   displayUrl: string
   url?: string

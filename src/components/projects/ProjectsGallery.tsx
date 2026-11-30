@@ -118,7 +118,7 @@ export function ProjectsGallery({ projects, columns = 2 }: ProjectsGalleryProps)
 
               {/* Mini Screenshot Strip (if multiple screenshots exist) */}
               {project.images.length > 1 && (
-                <div className="flex items-center gap-1.5 border-b border-gray-100 bg-gray-50/70 px-4 py-2 dark:border-white/5 dark:bg-white/[0.02]">
+                <div className="flex items-center gap-1.5 border-b border-gray-100 bg-gray-50/70 px-4 py-2 dark:border-white/5 dark:bg-white/2">
                   {project.images.slice(0, 5).map((img, imgIdx) => (
                     <button
                       key={`${project.id}-thumb-${imgIdx}`}
